@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://cmsedbfjr165l"]
+
+[ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_m5vkt"]
+[ext_resource type="Resource" uid="uid://bekhmhfxyfp4" path="res://Resources/Abilitys/extra_damage.tres" id="2_81pc4"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="3_kain8"]
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="4_1ouki"]
+[ext_resource type="Resource" uid="uid://cxg6mbq7l17cv" path="res://Resources/SpecialActions/Charge.tres" id="5_gce4y"]
+[ext_resource type="Texture2D" uid="uid://cptnuepug8csh" path="res://Sprites/Green Can.png" id="6_nupkl"]
+
+[resource]
+script = ExtResource("3_kain8")
+name = "Bishop"
+sprite = ExtResource("6_nupkl")
+damage_type = 2
+move = 20
+movement_type = 2
+attack_type = 2
+abilitys = Array[ExtResource("1_m5vkt")]([ExtResource("2_81pc4")])
+special_actions = Array[ExtResource("4_1ouki")]([ExtResource("5_gce4y")])
+metadata/_custom_type_script = "uid://27ptawmf3pgk"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://nd2rer1d3obu"]
+
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_telpc"]
+
+[resource]
+script = ExtResource("1_telpc")
+name = "Magic Bomb"
+description = "Place the bomb on a space within the Black Mages reach. Every figure occupuing that space or a space orthogonally adjacent to it takes 2 damage. Can only be used once per game."
+metadata/_custom_type_script = "uid://qfrsktoo33f8"

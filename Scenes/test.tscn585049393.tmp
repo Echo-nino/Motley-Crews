@@ -1,0 +1,158 @@
+[gd_scene format=4 uid="uid://co8fyil6l71yq"]
+
+[ext_resource type="PackedScene" uid="uid://ctkv4mk6hgl7w" path="res://Scenes/Board.tscn" id="1_8od7v"]
+[ext_resource type="TileSet" uid="uid://dfchib0sqj1lr" path="res://Tilesets/highlight.tres" id="2_5wyu1"]
+[ext_resource type="Script" uid="uid://ubrynscwjpl6" path="res://Scripts/game_manager.gd" id="2_qc4db"]
+[ext_resource type="Script" uid="uid://dev4kkgm786ss" path="res://Scripts/highlight_controller.gd" id="3_0c07c"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="3_35xla"]
+[ext_resource type="Resource" uid="uid://b027py0sru57x" path="res://Resources/Characters/Knight.tres" id="4_i3aeo"]
+[ext_resource type="PackedScene" uid="uid://q8refgls2fm6" path="res://Scenes/character_node.tscn" id="5_5wyu1"]
+[ext_resource type="Resource" uid="uid://c2cpw8obh741v" path="res://Resources/Characters/Bishop.tres" id="7_2cgwh"]
+[ext_resource type="PackedScene" uid="uid://b0qv7my81pcqe" path="res://Scenes/card_small.tscn" id="9_2cgwh"]
+[ext_resource type="Script" uid="uid://8oqk8cv2q718" path="res://Scripts/card_manager.gd" id="9_iaow0"]
+[ext_resource type="PackedScene" uid="uid://c3vegqr5bspco" path="res://Scenes/display_card.tscn" id="10_qpfo2"]
+[ext_resource type="PackedScene" uid="uid://cuoqaxsetewhl" path="res://Scenes/raise_card.tscn" id="10_yb21e"]
+[ext_resource type="Resource" uid="uid://cmsedbfjr165l" path="res://Resources/Characters/Arbalist.tres" id="13_aees8"]
+[ext_resource type="Resource" uid="uid://utaree3jed2" path="res://Resources/Characters/Barbarian.tres" id="14_mie3u"]
+
+[node name="Test" type="Node2D" unique_id=1841886493]
+
+[node name="Board" parent="." unique_id=1153869952 instance=ExtResource("1_8od7v")]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAP//AAABAAAAAAABAP//AAACAAAAAAABAP7/AAABAAAAAAAAAPn/AAABAAAAAAAAAPr/AAACAAAAAAAAAPv/AAABAAAAAAAAAPz/AAACAAAAAAAAAP3/AAABAAAAAAAAAP7/AAACAAAAAAABAPn/AAACAAAAAAABAPr/AAABAAAAAAABAPv/AAACAAAAAAABAPz/AAABAAAAAAABAP3/AAACAAAAAAABAAAAAAABAAAAAAACAPn/AAABAAAAAAACAPr/AAACAAAAAAACAPv/AAABAAAAAAACAPz/AAACAAAAAAACAP3/AAABAAAAAAACAP7/AAACAAAAAAACAP//AAABAAAAAAACAAAAAAACAAAAAAADAPn/AAACAAAAAAADAPr/AAABAAAAAAADAPv/AAACAAAAAAADAPz/AAABAAAAAAADAP3/AAACAAAAAAADAP7/AAABAAAAAAADAP//AAACAAAAAAADAAAAAAABAAAAAAAEAPn/AAABAAAAAAAEAPr/AAACAAAAAAAEAPv/AAABAAAAAAAEAPz/AAACAAAAAAAEAP3/AAABAAAAAAAEAP7/AAACAAAAAAAEAP//AAABAAAAAAAEAAAAAAACAAAAAAAFAPn/AAACAAAAAAAFAPr/AAABAAAAAAAFAPv/AAACAAAAAAAFAPz/AAABAAAAAAAFAP3/AAACAAAAAAAFAP7/AAABAAAAAAAFAP//AAACAAAAAAAFAAAAAAABAAAAAAAGAPn/AAABAAAAAAAGAPr/AAACAAAAAAAGAPv/AAABAAAAAAAGAPz/AAACAAAAAAAGAP3/AAABAAAAAAAGAP7/AAACAAAAAAAGAP//AAABAAAAAAAGAAAAAAACAAAAAAAHAPn/AAACAAAAAAAHAPr/AAABAAAAAAAHAPv/AAACAAAAAAAHAPz/AAABAAAAAAAHAP3/AAACAAAAAAAHAP7/AAABAAAAAAAHAP//AAACAAAAAAAHAAAAAAABAAAAAAA=")
+
+[node name="Highlight" type="TileMapLayer" parent="." unique_id=1850423113]
+tile_set = ExtResource("2_5wyu1")
+script = ExtResource("3_0c07c")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("game_board", "highlight_tilemap", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
+script = ExtResource("2_qc4db")
+starting_player_one_characters = Dictionary[Vector2i, ExtResource("3_35xla")]({
+Vector2i(2, -6): ExtResource("4_i3aeo"),
+Vector2i(2, -2): ExtResource("4_i3aeo")
+})
+starting_player_two_characters = Dictionary[Vector2i, ExtResource("3_35xla")]({
+Vector2i(6, -6): ExtResource("7_2cgwh")
+})
+character_node = ExtResource("5_5wyu1")
+game_board = NodePath("../Board")
+highlight_tilemap = NodePath("../Highlight")
+game_state_label = NodePath("../CanvasLayer/VBoxContainer/Game State")
+turn_label = NodePath("../CanvasLayer/VBoxContainer/Turn")
+one_win_label = NodePath("../CanvasLayer/VBoxContainer/OneWin")
+has_moved_label = NodePath("../CanvasLayer/VBoxContainer/Has Moved")
+has_actioned_label = NodePath("../CanvasLayer/VBoxContainer/Has Actioned")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
+position = Vector2(128, -103)
+zoom = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1050779530]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Game State" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=922359213]
+layout_mode = 2
+text = "Game State: selecting_character"
+
+[node name="Turn" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1551066100]
+layout_mode = 2
+text = "Player Turn: True"
+
+[node name="OneWin" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1242155446]
+layout_mode = 2
+text = "Player One Win:"
+
+[node name="Has Moved" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=111562124]
+layout_mode = 2
+text = "Has Moved: false"
+
+[node name="Has Actioned" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1083890137]
+layout_mode = 2
+text = "Has Actioned: false"
+
+[node name="Card Manager" type="Control" parent="CanvasLayer" unique_id=1429198070 node_paths=PackedStringArray("display_card", "raise_card", "all_cards")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_iaow0")
+display_card = NodePath("DisplayCard")
+raise_card = NodePath("RaiseCard")
+raise_offset = null
+all_cards = [NodePath("HBoxContainer/Card"), NodePath("HBoxContainer/Card2"), NodePath("HBoxContainer/Card3"), NodePath("HBoxContainer/Card4"), NodePath("HBoxContainer/Card5")]
+
+[node name="RaiseCard" parent="CanvasLayer/Card Manager" unique_id=394360792 instance=ExtResource("10_yb21e")]
+layout_mode = 1
+
+[node name="DisplayCard" parent="CanvasLayer/Card Manager" unique_id=1043973796 instance=ExtResource("10_qpfo2")]
+layout_mode = 1
+offset_left = -304.0
+offset_top = -430.0
+offset_right = -284.0
+offset_bottom = -380.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Card Manager" unique_id=1395726940]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 146.0
+offset_top = 736.0
+offset_right = 462.0
+offset_bottom = 826.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Card" parent="CanvasLayer/Card Manager/HBoxContainer" unique_id=146660383 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+data = ExtResource("13_aees8")
+
+[node name="Card2" parent="CanvasLayer/Card Manager/HBoxContainer" unique_id=1531192648 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+data = ExtResource("7_2cgwh")
+
+[node name="Card3" parent="CanvasLayer/Card Manager/HBoxContainer" unique_id=23056980 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+data = ExtResource("4_i3aeo")
+
+[node name="Card4" parent="CanvasLayer/Card Manager/HBoxContainer" unique_id=858913132 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+data = ExtResource("4_i3aeo")
+
+[node name="Card5" parent="CanvasLayer/Card Manager/HBoxContainer" unique_id=1469511516 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+data = ExtResource("14_mie3u")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Card Manager" unique_id=840823860]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 146.0
+offset_top = 31.0
+offset_right = 462.0
+offset_bottom = 121.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Card" parent="CanvasLayer/Card Manager/HBoxContainer2" unique_id=893724391 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+
+[node name="Card2" parent="CanvasLayer/Card Manager/HBoxContainer2" unique_id=1846998048 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+
+[node name="Card3" parent="CanvasLayer/Card Manager/HBoxContainer2" unique_id=1168786802 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+
+[node name="Card4" parent="CanvasLayer/Card Manager/HBoxContainer2" unique_id=417021043 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+
+[node name="Card5" parent="CanvasLayer/Card Manager/HBoxContainer2" unique_id=1851915683 instance=ExtResource("9_2cgwh")]
+layout_mode = 2
+
+[connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]

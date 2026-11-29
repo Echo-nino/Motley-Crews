@@ -35,9 +35,13 @@ enum game_states{
 			#has_piece_moved = true
 
 #@export var starting_characters: Dictionary[Vector2i, character]
-@export var starting_player_one_characters: Dictionary[Vector2i, Character]
-@export var starting_player_two_characters: Dictionary[Vector2i, Character]
-@export var character_node: PackedScene
+#@export var starting_player_one_characters: Dictionary[Vector2i, Character]
+#@export var starting_player_two_characters: Dictionary[Vector2i, Character]
+@export var character_scene: PackedScene
+@export var card_scene: PackedScene
+
+@export var hand_node: Control
+var all_cards: Array[Control]
 
 @export var game_board: TileMapLayer
 @export var highlight_tilemap: TileMapLayer
@@ -61,30 +65,30 @@ var current_target_coords: Vector2i = Vector2i(-1, -1)
 @export var has_moved_label: Label
 @export var has_actioned_label: Label
 
-func _ready() -> void:
-	InstantiateStartingCharacters()
+func _enter_tree() -> void:
+	GameGlobal.game_scene_manager = self
+	InstantiateCards(GameGlobal.player_cards)
 	
-
-func InstantiateStartingCharacters():
+func InstantiateCards(cards: Dictionary[Character, Vector2i]):
+	for i in cards:
+		var card = card_scene.instantiate()
+		hand_node.add_child(card)
+		all_cards.append(card)
+		card.SetData(i, i.life)
+		card.character_node = InstantiateCharacter(i, cards[i])
+#
+func InstantiateCharacter(character: Character, coords: Vector2i):
 	#this is duplicate code but i don't care!
 	#instantiate all player one characters
-	for i in starting_player_one_characters:
-		var a = character_node.instantiate()
-		add_child(a)
-		a.position = game_board.map_to_local(i)
-		a.Instantiate(starting_player_one_characters[i], i)
-		a.is_player_one = true
-		a.death.connect(KillCharacter)
-		all_entitys.get_or_add(i, a)
-	#instantiate all player two characters
-	for i in starting_player_two_characters:
-		var a = character_node.instantiate()
-		add_child(a)
-		a.position = game_board.map_to_local(i)
-		a.Instantiate(starting_player_two_characters[i], i)
-		a.is_player_one = false
-		a.death.connect(KillCharacter)
-		all_entitys.get_or_add(i, a)
+	
+	var a = character_scene.instantiate()
+	add_child(a)
+				
+	a.position = game_board.map_to_local(coords)
+	a.Instantiate(character, coords)
+	a.death.connect(KillCharacter)
+	all_entitys.get_or_add(coords, a)
+	return a
 		
 func CheckGameState():
 	if has_piece_actioned == true && has_piece_moved == true:
@@ -193,10 +197,10 @@ func GameInput(target_coords: Vector2i):
 				
 				#highlight Movement Options
 				if !has_piece_moved:
-					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.move_distances, 1, Vector2i(0, 2))
+					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.move_distances, 1, highlight_data.HighlightColor.green)
 				#highlight Attack Options
 				if !has_piece_actioned:
-					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.attack_distances, 2, Vector2i(1, 2))
+					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.attack_distances, 2, highlight_data.HighlightColor.red)
 				
 				
 		elif game_state == game_states.choosing_actions:

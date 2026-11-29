@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b23mdn7d4edpr"]
+
+[ext_resource type="Script" uid="uid://1usdlcnr1jfx" path="res://Scripts/display_card_small.gd" id="1_1cjhv"]
+[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="2_ng1l0"]
+
+[node name="DisplayCardSmall" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_life")]
+custom_minimum_size = Vector2(120, 160)
+offset_right = 120.0
+offset_bottom = 160.0
+script = ExtResource("1_1cjhv")
+art = NodePath("MarginContainer/Portrait Background/Portrait")
+display_life = NodePath("MarginContainer/Control/Life")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=74112997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Portrait Background" type="Panel" parent="MarginContainer" unique_id=1362221318]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Portrait" type="TextureRect" parent="MarginContainer/Portrait Background" unique_id=1661915633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ng1l0")
+expand_mode = 4
+
+[node name="Control" type="Control" parent="MarginContainer" unique_id=1285414462]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Life" type="Label" parent="MarginContainer/Control" unique_id=609642871]
+layout_mode = 0
+offset_left = 92.0
+offset_top = -8.0
+offset_right = 110.0
+offset_bottom = 37.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1

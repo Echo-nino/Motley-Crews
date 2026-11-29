@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SquarePathfinding" format=3 uid="uid://c2cpw8obh741v"]
+
+[ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_3mlwf"]
+[ext_resource type="Script" uid="uid://383xxf8dcl4b" path="res://Scripts/square_pathfinding.gd" id="2_4bt42"]
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_ol6vd"]
+[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="4_yblwb"]
+
+[resource]
+script = ExtResource("2_4bt42")
+name = "Bishop"
+sprite = ExtResource("4_yblwb")
+damage_type = 2
+move = 4
+movement_type = 2
+attack_type = 2
+node_size = Vector2(0.2, 0.2)
+metadata/_custom_type_script = "uid://383xxf8dcl4b"

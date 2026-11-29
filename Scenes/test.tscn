@@ -1,33 +1,26 @@
-[gd_scene format=3 uid="uid://co8fyil6l71yq"]
+[gd_scene format=4 uid="uid://co8fyil6l71yq"]
 
 [ext_resource type="PackedScene" uid="uid://ctkv4mk6hgl7w" path="res://Scenes/Board.tscn" id="1_8od7v"]
 [ext_resource type="TileSet" uid="uid://dfchib0sqj1lr" path="res://Tilesets/highlight.tres" id="2_5wyu1"]
 [ext_resource type="Script" uid="uid://ubrynscwjpl6" path="res://Scripts/game_manager.gd" id="2_qc4db"]
 [ext_resource type="Script" uid="uid://dev4kkgm786ss" path="res://Scripts/highlight_controller.gd" id="3_0c07c"]
-[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="3_35xla"]
-[ext_resource type="Resource" uid="uid://b027py0sru57x" path="res://Characters/Knight.tres" id="4_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://q8refgls2fm6" path="res://Scenes/character_node.tscn" id="5_5wyu1"]
-[ext_resource type="Resource" uid="uid://c2cpw8obh741v" path="res://Characters/Bishop.tres" id="7_2cgwh"]
-[ext_resource type="PackedScene" uid="uid://c0ggr6dnuj3jy" path="res://Scenes/card.tscn" id="9_2cgwh"]
+[ext_resource type="PackedScene" uid="uid://b0qv7my81pcqe" path="res://Scenes/card.tscn" id="6_i3aeo"]
 
 [node name="Test" type="Node2D" unique_id=1841886493]
 
 [node name="Board" parent="." unique_id=1153869952 instance=ExtResource("1_8od7v")]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAP//AAABAAAAAAABAP//AAACAAAAAAABAP7/AAABAAAAAAAAAPn/AAABAAAAAAAAAPr/AAACAAAAAAAAAPv/AAABAAAAAAAAAPz/AAACAAAAAAAAAP3/AAABAAAAAAAAAP7/AAACAAAAAAABAPn/AAACAAAAAAABAPr/AAABAAAAAAABAPv/AAACAAAAAAABAPz/AAABAAAAAAABAP3/AAACAAAAAAABAAAAAAABAAAAAAACAPn/AAABAAAAAAACAPr/AAACAAAAAAACAPv/AAABAAAAAAACAPz/AAACAAAAAAACAP3/AAABAAAAAAACAP7/AAACAAAAAAACAP//AAABAAAAAAACAAAAAAACAAAAAAADAPn/AAACAAAAAAADAPr/AAABAAAAAAADAPv/AAACAAAAAAADAPz/AAABAAAAAAADAP3/AAACAAAAAAADAP7/AAABAAAAAAADAP//AAACAAAAAAADAAAAAAABAAAAAAAEAPn/AAABAAAAAAAEAPr/AAACAAAAAAAEAPv/AAABAAAAAAAEAPz/AAACAAAAAAAEAP3/AAABAAAAAAAEAP7/AAACAAAAAAAEAP//AAABAAAAAAAEAAAAAAACAAAAAAAFAPn/AAACAAAAAAAFAPr/AAABAAAAAAAFAPv/AAACAAAAAAAFAPz/AAABAAAAAAAFAP3/AAACAAAAAAAFAP7/AAABAAAAAAAFAP//AAACAAAAAAAFAAAAAAABAAAAAAAGAPn/AAABAAAAAAAGAPr/AAACAAAAAAAGAPv/AAABAAAAAAAGAPz/AAACAAAAAAAGAP3/AAABAAAAAAAGAP7/AAACAAAAAAAGAP//AAABAAAAAAAGAAAAAAACAAAAAAAHAPn/AAACAAAAAAAHAPr/AAABAAAAAAAHAPv/AAACAAAAAAAHAPz/AAABAAAAAAAHAP3/AAACAAAAAAAHAP7/AAABAAAAAAAHAP//AAACAAAAAAAHAAAAAAABAAAAAAA=")
 
 [node name="Highlight" type="TileMapLayer" parent="." unique_id=1850423113]
 tile_set = ExtResource("2_5wyu1")
 script = ExtResource("3_0c07c")
 
-[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("game_board", "highlight_tilemap", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
+[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("hand_node", "game_board", "highlight_tilemap", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
 script = ExtResource("2_qc4db")
-starting_player_one_characters = Dictionary[Vector2i, ExtResource("3_35xla")]({
-Vector2i(2, -6): ExtResource("4_i3aeo"),
-Vector2i(2, -2): ExtResource("4_i3aeo")
-})
-starting_player_two_characters = Dictionary[Vector2i, ExtResource("3_35xla")]({
-Vector2i(6, -6): ExtResource("7_2cgwh")
-})
-character_node = ExtResource("5_5wyu1")
+character_scene = ExtResource("5_5wyu1")
+card_scene = ExtResource("6_i3aeo")
+hand_node = NodePath("../CanvasLayer/Hand")
 game_board = NodePath("../Board")
 highlight_tilemap = NodePath("../Highlight")
 game_state_label = NodePath("../CanvasLayer/VBoxContainer/Game State")
@@ -37,8 +30,8 @@ has_moved_label = NodePath("../CanvasLayer/VBoxContainer/Has Moved")
 has_actioned_label = NodePath("../CanvasLayer/VBoxContainer/Has Actioned")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
-position = Vector2(128, 8)
-zoom = Vector2(3.67, 3.67)
+position = Vector2(128, -103)
+zoom = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
 
@@ -66,63 +59,15 @@ text = "Has Moved: false"
 layout_mode = 2
 text = "Has Actioned: false"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1266381613]
-anchors_preset = 3
-anchor_left = 1.0
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer" unique_id=1291371704]
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -542.0
-offset_top = -164.0
-offset_right = -5.0300293
-offset_bottom = -2.0600586
-grow_horizontal = 0
+offset_top = -200.0
+offset_bottom = -40.0
+grow_horizontal = 2
 grow_vertical = 0
-
-[node name="Background" parent="CanvasLayer/HBoxContainer" unique_id=1714148958 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background2" parent="CanvasLayer/HBoxContainer" unique_id=2133001013 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background3" parent="CanvasLayer/HBoxContainer" unique_id=1726370119 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background4" parent="CanvasLayer/HBoxContainer" unique_id=1144560156 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background5" parent="CanvasLayer/HBoxContainer" unique_id=797416069 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer" unique_id=654763548]
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 539.97
-offset_bottom = 164.93994
-
-[node name="Background" parent="CanvasLayer/HBoxContainer2" unique_id=325203045 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background2" parent="CanvasLayer/HBoxContainer2" unique_id=1919913872 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background3" parent="CanvasLayer/HBoxContainer2" unique_id=828120339 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background4" parent="CanvasLayer/HBoxContainer2" unique_id=762756008 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Background5" parent="CanvasLayer/HBoxContainer2" unique_id=990913172 instance=ExtResource("9_2cgwh")]
-layout_mode = 2
-size_flags_horizontal = 3
+alignment = 1
 
 [connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]

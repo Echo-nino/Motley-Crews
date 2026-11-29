@@ -5,9 +5,10 @@ var tiles_to_highlight: Array[highlight_data]
 #Which ID are for What:
 #1 EntityMovement
 #2 entityAttack
+#3 HighlightTile
 
 
-func HighLightAtCoords(coords: Array[Vector2i], color: Vector2i, id: int):
+func HighLightAtCoords(coords: Array[Vector2i], color: highlight_data.HighlightColor, id: int):
 	#Check if a there are highlighted tiles with the same id and if there are stop them
 	for i in tiles_to_highlight:
 		
@@ -68,9 +69,10 @@ func UpdateHighlight():
 		var iteration = tiles_to_highlight.size() - i-1
 		for j in tiles_to_highlight[iteration].coords:
 			#print_debug("test")
-			set_cell(j, 0, tiles_to_highlight[iteration].color)
+			var atlas_coords = tiles_to_highlight[iteration].color_to_coords[tiles_to_highlight[iteration].color]
+			set_cell(j, 0, atlas_coords)
 	
-func HighLightAllCoordsWithinRange(current_coords:Vector2i, distances: Dictionary[Vector2i, int], ID: int, color: Vector2i):
+func HighLightAllCoordsWithinRange(current_coords:Vector2i, distances: Dictionary[Vector2i, int], ID: int, color: highlight_data.HighlightColor):
 	var coords_to_highlight: Array[Vector2i] = []
 	for i in distances:
 		coords_to_highlight.append(i)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://ormnekhfrpqv"]
+
+[ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_nf6y2"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_oq0kq"]
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_ydefm"]
+
+[resource]
+script = ExtResource("2_oq0kq")
+name = "Dark Arts Guy"
+metadata/_custom_type_script = "uid://27ptawmf3pgk"

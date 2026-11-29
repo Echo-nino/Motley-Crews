@@ -4,13 +4,12 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wcyo8"]
 texture = ExtResource("1_e727g")
-texture_region_size = Vector2i(32, 16)
-0:2/0 = 0
-1:2/0 = 0
+texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:1/0 = 0
 1:0/0 = 0
 1:1/0 = 0
+2:0/0 = 0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wcyo8"]
 
@@ -25,8 +24,7 @@ texture_region_size = Vector2i(32, 16)
 1:2/0 = 0
 
 [resource]
-tile_shape = 1
 tile_layout = 5
-tile_size = Vector2i(32, 16)
+tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_wcyo8")
 sources/1 = SubResource("TileSetAtlasSource_uf8cc")

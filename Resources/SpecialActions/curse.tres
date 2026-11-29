@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://dxvx4605ku4dh"]
+
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_2uoth"]
+
+[resource]
+script = ExtResource("1_2uoth")
+name = "Curse"
+description = "The Black Mage takes X damage. One enemy figure within the Black Mages reach takes X+1 damage."
+metadata/_custom_type_script = "uid://qfrsktoo33f8"

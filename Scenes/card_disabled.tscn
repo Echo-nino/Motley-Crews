@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://btfbywygt6aph"]
+
+[ext_resource type="Script" uid="uid://c2g5nnsdygnec" path="res://Scripts/card_disabled_script.gd" id="1_bbkd2"]
+[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="2_ewy26"]
+
+[node name="Card" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_name", "life", "special_action_header", "special_action_button", "ability_header", "ability_label")]
+custom_minimum_size = Vector2(120, 160)
+offset_right = 120.0
+offset_bottom = 160.0
+script = ExtResource("1_bbkd2")
+art = NodePath("VBoxContainer2/Top/HBoxContainer/Portrait Background/Portrait")
+display_name = NodePath("VBoxContainer2/Top/HBoxContainer/Name")
+life = NodePath("VBoxContainer2/Top/HBoxContainer/Life")
+special_action_header = NodePath("VBoxContainer2/Bottom/SpecialActionHeader")
+special_action_button = NodePath("VBoxContainer2/Bottom/MarginContainer/VBoxContainer/SpecialActionButton")
+ability_header = NodePath("VBoxContainer2/Bottom/AbilityHeader")
+ability_label = NodePath("VBoxContainer2/Bottom/MarginContainer2/VBoxContainer/AbilityButton")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1259047650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Top" type="MarginContainer" parent="VBoxContainer2" unique_id=1641486593]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/Top" unique_id=305599889]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Portrait Background" type="Panel" parent="VBoxContainer2/Top/HBoxContainer" unique_id=1362221318]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Portrait" type="TextureRect" parent="VBoxContainer2/Top/HBoxContainer/Portrait Background" unique_id=1661915633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ewy26")
+expand_mode = 4
+
+[node name="Name" type="Label" parent="VBoxContainer2/Top/HBoxContainer" unique_id=1444471480]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 11
+text = "Barbarian"
+
+[node name="Life" type="Label" parent="VBoxContainer2/Top/HBoxContainer" unique_id=609642871]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bottom" type="VBoxContainer" parent="VBoxContainer2" unique_id=1723166221]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="SpecialActionHeader" type="Label" parent="VBoxContainer2/Bottom" unique_id=1318735134]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Special Actions:"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer2/Bottom" unique_id=2147019477]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_right = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/Bottom/MarginContainer" unique_id=515181486]
+layout_mode = 2
+
+[node name="SpecialActionButton" type="Button" parent="VBoxContainer2/Bottom/MarginContainer/VBoxContainer" unique_id=126973238]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "658"
+alignment = 0
+autowrap_trim_flags = 0
+
+[node name="AbilityHeader" type="Label" parent="VBoxContainer2/Bottom" unique_id=295950790]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Abilitys:"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer2/Bottom" unique_id=1342275584]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_right = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/Bottom/MarginContainer2" unique_id=440625672]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AbilityButton" type="Label" parent="VBoxContainer2/Bottom/MarginContainer2/VBoxContainer" unique_id=1567129000]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "658"
+autowrap_trim_flags = 0

@@ -35,11 +35,14 @@ texture_region_size = Vector2i(32, 32)
 14:1/0/texture_origin = Vector2i(0, -8)
 15:1/0 = 0
 15:1/0/texture_origin = Vector2i(0, -8)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
 
 [resource]
-tile_shape = 1
 tile_layout = 5
-tile_size = Vector2i(32, 16)
+tile_size = Vector2i(32, 32)
 custom_data_layer_0/name = "Wall"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_0eno7")

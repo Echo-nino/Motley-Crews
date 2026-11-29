@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://cxg6mbq7l17cv"]
+
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_v3qoj"]
+
+[resource]
+script = ExtResource("1_v3qoj")
+name = "Charge"
+description = "Charge Forth Brother!"
+metadata/_custom_type_script = "uid://qfrsktoo33f8"

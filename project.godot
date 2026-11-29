@@ -11,13 +11,20 @@ config_version=5
 [application]
 
 config/name="Motley-Crews"
-run/main_scene="uid://co8fyil6l71yq"
+run/main_scene="uid://b2nww6ejm54v4"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://Sprites/icon.svg"
 
 [autoload]
 
 DamageTypes="*uid://u5ip4q3l6imj"
+GameGlobal="*uid://b33fghyipcr8"
+
+[display]
+
+window/size/viewport_width=648
+window/size/viewport_height=900
+window/stretch/mode="viewport"
 
 [input]
 

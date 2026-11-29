@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExtraDamage" format=3 uid="uid://bekhmhfxyfp4"]
+
+[ext_resource type="Script" uid="uid://cy530aehidt4e" path="res://Scripts/Abilitys/extra_damage.gd" id="1_gseby"]
+
+[resource]
+script = ExtResource("1_gseby")
+from_type = 2
+amount = 2
+name = "fear of the occult"
+description = "You fear witch craft"
+metadata/_custom_type_script = "uid://cy530aehidt4e"

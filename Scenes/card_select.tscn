@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://b2nww6ejm54v4"]
+
+[ext_resource type="Script" uid="uid://dtsqn5s0peino" path="res://Scripts/card_selection_manager.gd" id="1_wtq7l"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_4ixgk"]
+[ext_resource type="PackedScene" uid="uid://c3vegqr5bspco" path="res://Scenes/display_card.tscn" id="3_bsms5"]
+[ext_resource type="Resource" uid="uid://b027py0sru57x" path="res://Resources/Characters/Knight.tres" id="3_lhgkj"]
+[ext_resource type="Resource" uid="uid://cmsedbfjr165l" path="res://Resources/Characters/Arbalist.tres" id="3_yvkph"]
+[ext_resource type="PackedScene" uid="uid://b23mdn7d4edpr" path="res://Scenes/display_card_small.tscn" id="4_lhgkj"]
+[ext_resource type="Resource" uid="uid://c2cpw8obh741v" path="res://Resources/Characters/Bishop.tres" id="5_i51ib"]
+
+[node name="CardSelect" type="Control" unique_id=341514655 node_paths=PackedStringArray("all_cards_container", "display_card", "selected_cards_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wtq7l")
+all_cards = Array[ExtResource("2_4ixgk")]([ExtResource("3_yvkph"), ExtResource("5_i51ib"), ExtResource("3_lhgkj")])
+all_cards_container = NodePath("AllCards/VScrollBar/VBoxContainer")
+card_scene = ExtResource("4_lhgkj")
+display_card = NodePath("CardDisplay/DisplayCard")
+selected_cards_container = NodePath("SelectedCards/HBoxContainer")
+
+[node name="SelectedCards" type="MarginContainer" parent="." unique_id=1124095049]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SelectedCards" unique_id=546430871]
+layout_mode = 2
+
+[node name="AllCards" type="MarginContainer" parent="." unique_id=2013590968]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 1
+offset_right = 160.0
+offset_bottom = 700.0
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VScrollBar" type="ScrollContainer" parent="AllCards" unique_id=1239530262]
+layout_mode = 2
+mouse_filter = 2
+horizontal_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AllCards/VScrollBar" unique_id=1777695924]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="CardDisplay" type="MarginContainer" parent="." unique_id=1113265995]
+custom_minimum_size = Vector2(488, 600)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -488.0
+offset_bottom = 600.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="DisplayCard" parent="CardDisplay" unique_id=1627226834 instance=ExtResource("3_bsms5")]
+layout_mode = 2
+
+[node name="Buttons" type="MarginContainer" parent="." unique_id=870537820]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -488.0
+offset_top = -300.0
+offset_bottom = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons" unique_id=2113155341]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Buttons/HBoxContainer" unique_id=2102404020]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start"
+
+[connection signal="pressed" from="Buttons/HBoxContainer/Button" to="." method="_on_button_pressed"]
