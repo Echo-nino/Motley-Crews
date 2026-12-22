@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b6ripahuub8em"]
+
+[ext_resource type="Script" uid="uid://1usdlcnr1jfx" path="res://Scripts/display_card_small.gd" id="1_rhwar"]
+[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="1_vs0p8"]
+
+[node name="CharacterDisplay" type="Control" unique_id=225151140 node_paths=PackedStringArray("art", "display_name")]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1024.0
+offset_bottom = -600.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_rhwar")
+art = NodePath("TextureRect")
+display_name = NodePath("Label")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=968671487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vs0p8")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1539345713]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Barbarian"
+horizontal_alignment = 2
+vertical_alignment = 2

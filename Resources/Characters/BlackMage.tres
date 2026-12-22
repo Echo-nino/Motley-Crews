@@ -3,8 +3,21 @@
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_nf6y2"]
 [ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_oq0kq"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_ydefm"]
+[ext_resource type="Resource" uid="uid://nd2rer1d3obu" path="res://Resources/SpecialActions/magic_bomb.tres" id="4_i40d1"]
+[ext_resource type="Resource" uid="uid://dxvx4605ku4dh" path="res://Resources/SpecialActions/curse.tres" id="5_w5ytu"]
+[ext_resource type="Resource" uid="uid://d3535t8ptoaj1" path="res://Resources/SpecialActions/animate_dead.tres" id="6_apnm2"]
+[ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="7_w5ytu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apnm2"]
+atlas = ExtResource("7_w5ytu")
+region = Rect2(96, 0, 32, 0)
 
 [resource]
 script = ExtResource("2_oq0kq")
-name = "Dark Arts Guy"
+name = "Black Mage"
+sprite = SubResource("AtlasTexture_apnm2")
+damage_type = 2
+attack = 1
+move = 2
+special_actions = Array[ExtResource("3_ydefm")]([ExtResource("4_i40d1"), ExtResource("5_w5ytu"), ExtResource("6_apnm2")])
 metadata/_custom_type_script = "uid://27ptawmf3pgk"

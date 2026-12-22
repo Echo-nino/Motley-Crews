@@ -1,0 +1,49 @@
+[gd_scene format=4 uid="uid://bje7l52wegg1d"]
+
+[ext_resource type="Script" uid="uid://c6u4r4h381mwp" path="res://Scripts/position_selection_manager.gd" id="1_jel06"]
+[ext_resource type="PackedScene" uid="uid://btfbywygt6aph" path="res://Scenes/card_disabled.tscn" id="2_hpi8n"]
+[ext_resource type="PackedScene" uid="uid://ctkv4mk6hgl7w" path="res://Scenes/Board.tscn" id="2_tsdqy"]
+[ext_resource type="TileSet" uid="uid://dfchib0sqj1lr" path="res://Tilesets/highlight.tres" id="3_hpi8n"]
+[ext_resource type="Script" uid="uid://dev4kkgm786ss" path="res://Scripts/highlight_controller.gd" id="4_sfx7y"]
+
+[node name="TestCharacterCoordsSelection" type="Node2D" unique_id=1841886493]
+
+[node name="Board" parent="." unique_id=1153869952 instance=ExtResource("2_tsdqy")]
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAAAAP//AAADAAAAAAABAP//AAAEAAAAAAABAP7/AAADAAAAAAAAAPn/AAADAAAAAAAAAPr/AAAEAAAAAAAAAPv/AAADAAAAAAAAAPz/AAAEAAAAAAAAAP3/AAADAAAAAAAAAP7/AAAEAAAAAAABAPn/AAAEAAAAAAABAPr/AAADAAAAAAABAPv/AAAEAAAAAAABAPz/AAADAAAAAAABAP3/AAAEAAAAAAABAAAAAAADAAAAAAACAPn/AAADAAAAAAACAPr/AAAEAAAAAAACAPv/AAADAAAAAAACAPz/AAAEAAAAAAACAP3/AAADAAAAAAACAP7/AAAEAAAAAAACAP//AAADAAAAAAACAAAAAAAEAAAAAAADAPn/AAAEAAAAAAADAPr/AAADAAAAAAADAPv/AAAEAAAAAAADAPz/AAADAAAAAAADAP3/AAAEAAAAAAADAP7/AAADAAAAAAADAP//AAAEAAAAAAADAAAAAAADAAAAAAAEAPn/AAADAAAAAAAEAPr/AAAEAAAAAAAEAPv/AAADAAAAAAAEAPz/AAAEAAAAAAAEAP3/AAADAAAAAAAEAP7/AAAEAAAAAAAEAP//AAADAAAAAAAEAAAAAAAEAAAAAAAFAPn/AAAEAAAAAAAFAPr/AAADAAAAAAAFAPv/AAAEAAAAAAAFAPz/AAADAAAAAAAFAP3/AAAEAAAAAAAFAP7/AAADAAAAAAAFAP//AAAEAAAAAAAFAAAAAAADAAAAAAAGAPn/AAADAAAAAAAGAPr/AAAEAAAAAAAGAPv/AAADAAAAAAAGAPz/AAAEAAAAAAAGAP3/AAADAAAAAAAGAP7/AAAEAAAAAAAGAP//AAADAAAAAAAGAAAAAAAEAAAAAAAHAPn/AAAEAAAAAAAHAPr/AAADAAAAAAAHAPv/AAAEAAAAAAAHAPz/AAADAAAAAAAHAP3/AAAEAAAAAAAHAP7/AAADAAAAAAAHAP//AAAEAAAAAAAHAAAAAAADAAAAAAA=")
+
+[node name="PositionSelectionManager" type="Node2D" parent="." unique_id=115230674 node_paths=PackedStringArray("display_card", "highlight_manager", "board")]
+script = ExtResource("1_jel06")
+card_scene = ExtResource("2_hpi8n")
+display_card = NodePath("../CanvasLayer/DisplayCard")
+highlight_manager = NodePath("../Highlight")
+board = NodePath("../Board")
+
+[node name="Highlight" type="TileMapLayer" parent="." unique_id=1850423113]
+tile_set = ExtResource("3_hpi8n")
+script = ExtResource("4_sfx7y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
+position = Vector2(128, -103)
+zoom = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer" unique_id=1291371704]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Hand2" type="HBoxContainer" parent="CanvasLayer" unique_id=1509220280]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 160.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="DisplayCard" parent="CanvasLayer" unique_id=1714148958 instance=ExtResource("2_hpi8n")]
+visible = false

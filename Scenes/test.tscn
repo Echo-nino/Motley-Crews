@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dev4kkgm786ss" path="res://Scripts/highlight_controller.gd" id="3_0c07c"]
 [ext_resource type="PackedScene" uid="uid://q8refgls2fm6" path="res://Scenes/character_node.tscn" id="5_5wyu1"]
 [ext_resource type="PackedScene" uid="uid://b0qv7my81pcqe" path="res://Scenes/card.tscn" id="6_i3aeo"]
+[ext_resource type="Script" uid="uid://bnrrej8snbm5" path="res://Scripts/hand_manager.gd" id="7_5wyu1"]
 
 [node name="Test" type="Node2D" unique_id=1841886493]
 
@@ -16,11 +17,10 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAP//AAABAAAAAAABAP//AAACAAA
 tile_set = ExtResource("2_5wyu1")
 script = ExtResource("3_0c07c")
 
-[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("hand_node", "game_board", "highlight_tilemap", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
+[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("hand_manager", "game_board", "highlight_tilemap", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
 script = ExtResource("2_qc4db")
 character_scene = ExtResource("5_5wyu1")
-card_scene = ExtResource("6_i3aeo")
-hand_node = NodePath("../CanvasLayer/Hand")
+hand_manager = NodePath("../CanvasLayer/MarginContainer/Control")
 game_board = NodePath("../Board")
 highlight_tilemap = NodePath("../Highlight")
 game_state_label = NodePath("../CanvasLayer/VBoxContainer/Game State")
@@ -30,7 +30,7 @@ has_moved_label = NodePath("../CanvasLayer/VBoxContainer/Has Moved")
 has_actioned_label = NodePath("../CanvasLayer/VBoxContainer/Has Actioned")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
-position = Vector2(128, -103)
+position = Vector2(0, -96)
 zoom = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
@@ -59,15 +59,40 @@ text = "Has Moved: false"
 layout_mode = 2
 text = "Has Actioned: false"
 
-[node name="Hand" type="HBoxContainer" parent="CanvasLayer" unique_id=1291371704]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1415952323]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 576.0
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="Control" parent="CanvasLayer/MarginContainer" unique_id=1368472256 node_paths=PackedStringArray("one_hand_node", "two_hand_node")]
+layout_mode = 2
+script = ExtResource("7_5wyu1")
+card_scene = ExtResource("6_i3aeo")
+one_hand_node = NodePath("Hand")
+two_hand_node = NodePath("Hand2")
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1291371704]
+layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -200.0
-offset_bottom = -40.0
+offset_top = -160.0
 grow_horizontal = 2
 grow_vertical = 0
+alignment = 1
+
+[node name="Hand2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1626578113]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 160.0
+grow_horizontal = 2
 alignment = 1
 
 [connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]

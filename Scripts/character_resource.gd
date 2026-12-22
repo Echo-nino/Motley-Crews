@@ -2,7 +2,7 @@ extends Resource
 class_name Character
 
 @export var name: String
-@export var sprite: Texture
+@export var sprite: AtlasTexture
 
 
 @export var damage_type: damage_type_class.damage_types
@@ -56,6 +56,23 @@ var enum_to_direction: Dictionary = {
 	direction_types.Diagonal: directions_diagonal,
 	direction_types.Queen: directions_queen
 	}
+	
+func DistancesWithDirections(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, directions: direction_types) -> Dictionary[Vector2i, int]:
+		
+	var dir = enum_to_direction[directions]
+		
+	var used_cells = game_tile_map_layer.get_used_cells()
+	var all_cells: Dictionary[Vector2i, int] = {}
+	
+	for d in dir:
+		for i in 8:
+			var coords = current_coords+d*i
+			if used_cells.has(coords):
+				all_cells.get_or_add(coords, i)
+	
+	
+	
+	return all_cells
 
 func CellDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types) -> Dictionary[Vector2i, int]:
 	#IT FreaCKING WORKS!! Also it is Dijkstra's algorithm
@@ -148,7 +165,7 @@ func MoveDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMa
 				continue
 				
 			#check if it is greater than move
-			if i >= move:
+			if i > move:
 				continue
 				
 			

@@ -1,16 +1,22 @@
 [gd_resource type="Resource" script_class="Character" format=3 uid="uid://utaree3jed2"]
 
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_jxx0d"]
-[ext_resource type="Resource" uid="uid://bekhmhfxyfp4" path="res://Resources/Abilitys/extra_damage.tres" id="2_ftq2v"]
+[ext_resource type="Resource" uid="uid://mhimi0yoh8ko" path="res://Resources/Abilitys/fear_of_the_occult.tres" id="2_jxx0d"]
 [ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="3_30khd"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="4_djqv3"]
-[ext_resource type="Resource" uid="uid://cxg6mbq7l17cv" path="res://Resources/SpecialActions/Charge.tres" id="5_ftq2v"]
+[ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="5_ftq2v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30khd"]
+atlas = ExtResource("5_ftq2v")
+region = Rect2(0, 0, 32, 0)
 
 [resource]
 script = ExtResource("3_30khd")
-name = "barbarian"
+name = "Barbarian"
+sprite = SubResource("AtlasTexture_30khd")
+damage_type = 1
 life = 6
 attack = 4
-abilitys = Array[ExtResource("1_jxx0d")]([ExtResource("2_ftq2v"), ExtResource("2_ftq2v"), ExtResource("2_ftq2v"), ExtResource("2_ftq2v")])
-special_actions = Array[ExtResource("4_djqv3")]([ExtResource("5_ftq2v"), ExtResource("5_ftq2v"), ExtResource("5_ftq2v"), ExtResource("5_ftq2v")])
+reach = 1
+abilitys = Array[ExtResource("1_jxx0d")]([ExtResource("2_jxx0d")])
 metadata/_custom_type_script = "uid://27ptawmf3pgk"

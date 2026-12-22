@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://cxg6mbq7l17cv"]
+[gd_resource type="Resource" script_class="Charge" format=3 uid="uid://cxg6mbq7l17cv"]
 
-[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_v3qoj"]
+[ext_resource type="Script" uid="uid://c0jxo3o36qbjj" path="res://Scripts/SpecialActions/Charge.gd" id="1_72ieh"]
 
 [resource]
-script = ExtResource("1_v3qoj")
+script = ExtResource("1_72ieh")
+move_range = 20
+damage = 10
 name = "Charge"
-description = "Charge Forth Brother!"
-metadata/_custom_type_script = "uid://qfrsktoo33f8"
+description = "Charge into battle!"
+metadata/_custom_type_script = "uid://c0jxo3o36qbjj"

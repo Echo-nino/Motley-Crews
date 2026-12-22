@@ -18,11 +18,12 @@ signal death(coords: Vector2i, node: Node2D)
 
 
 
-func Instantiate(char_data: Character, char_current_coords: Vector2i):
+func Instantiate(char_data: Character, char_current_coords: Vector2i, player_one: bool):
 	data = char_data
 	$Sprite2D.texture = data.sprite
 	$Sprite2D.scale = data.node_size#testing
 	current_life = data.life
+	is_player_one = player_one
 	
 	current_coords = char_current_coords
 

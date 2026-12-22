@@ -3,9 +3,11 @@ extends TileMapLayer
 var tiles_to_highlight: Array[highlight_data]
 
 #Which ID are for What:
+#0 CharacterHighlight
 #1 EntityMovement
 #2 entityAttack
 #3 HighlightTile
+
 
 
 func HighLightAtCoords(coords: Array[Vector2i], color: highlight_data.HighlightColor, id: int):

@@ -3,19 +3,19 @@
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_lduu6"]
 [ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_gp364"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_oxywi"]
-[ext_resource type="Resource" uid="uid://nd2rer1d3obu" path="res://Resources/SpecialActions/magic_bomb.tres" id="4_6d3wa"]
-[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="4_o3v1w"]
-[ext_resource type="Resource" uid="uid://dxvx4605ku4dh" path="res://Resources/SpecialActions/curse.tres" id="5_kg63c"]
-[ext_resource type="Resource" uid="uid://d3535t8ptoaj1" path="res://Resources/SpecialActions/animate_dead.tres" id="6_jtgul"]
+[ext_resource type="Resource" uid="uid://cxg6mbq7l17cv" path="res://Resources/SpecialActions/charge.tres" id="4_gp364"]
+[ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="5_gp364"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxywi"]
+atlas = ExtResource("5_gp364")
+region = Rect2(64, 0, 32, 0)
 
 [resource]
 script = ExtResource("2_gp364")
 name = "Knight"
-sprite = ExtResource("4_o3v1w")
-life = 5
-attack = 5
-move = 5
-reach = 5
-special_actions = Array[ExtResource("3_oxywi")]([ExtResource("4_6d3wa"), ExtResource("5_kg63c"), ExtResource("6_jtgul")])
-node_size = Vector2(0.2, 0.2)
+sprite = SubResource("AtlasTexture_oxywi")
+life = 7
+move = 4
+reach = 1
+special_actions = Array[ExtResource("3_oxywi")]([ExtResource("4_gp364")])
 metadata/_custom_type_script = "uid://27ptawmf3pgk"

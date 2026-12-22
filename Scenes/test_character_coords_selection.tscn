@@ -11,10 +11,11 @@
 [node name="Board" parent="." unique_id=1153869952 instance=ExtResource("2_tsdqy")]
 tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAAAAP//AAADAAAAAAABAP//AAAEAAAAAAABAP7/AAADAAAAAAAAAPn/AAADAAAAAAAAAPr/AAAEAAAAAAAAAPv/AAADAAAAAAAAAPz/AAAEAAAAAAAAAP3/AAADAAAAAAAAAP7/AAAEAAAAAAABAPn/AAAEAAAAAAABAPr/AAADAAAAAAABAPv/AAAEAAAAAAABAPz/AAADAAAAAAABAP3/AAAEAAAAAAABAAAAAAADAAAAAAACAPn/AAADAAAAAAACAPr/AAAEAAAAAAACAPv/AAADAAAAAAACAPz/AAAEAAAAAAACAP3/AAADAAAAAAACAP7/AAAEAAAAAAACAP//AAADAAAAAAACAAAAAAAEAAAAAAADAPn/AAAEAAAAAAADAPr/AAADAAAAAAADAPv/AAAEAAAAAAADAPz/AAADAAAAAAADAP3/AAAEAAAAAAADAP7/AAADAAAAAAADAP//AAAEAAAAAAADAAAAAAADAAAAAAAEAPn/AAADAAAAAAAEAPr/AAAEAAAAAAAEAPv/AAADAAAAAAAEAPz/AAAEAAAAAAAEAP3/AAADAAAAAAAEAP7/AAAEAAAAAAAEAP//AAADAAAAAAAEAAAAAAAEAAAAAAAFAPn/AAAEAAAAAAAFAPr/AAADAAAAAAAFAPv/AAAEAAAAAAAFAPz/AAADAAAAAAAFAP3/AAAEAAAAAAAFAP7/AAADAAAAAAAFAP//AAAEAAAAAAAFAAAAAAADAAAAAAAGAPn/AAADAAAAAAAGAPr/AAAEAAAAAAAGAPv/AAADAAAAAAAGAPz/AAAEAAAAAAAGAP3/AAADAAAAAAAGAP7/AAAEAAAAAAAGAP//AAADAAAAAAAGAAAAAAAEAAAAAAAHAPn/AAAEAAAAAAAHAPr/AAADAAAAAAAHAPv/AAAEAAAAAAAHAPz/AAADAAAAAAAHAP3/AAAEAAAAAAAHAP7/AAADAAAAAAAHAP//AAAEAAAAAAAHAAAAAAADAAAAAAA=")
 
-[node name="PositionSelectionManager" type="Node2D" parent="." unique_id=115230674 node_paths=PackedStringArray("hand_node", "display_card", "highlight_manager", "board")]
+[node name="PositionSelectionManager" type="Node2D" parent="." unique_id=115230674 node_paths=PackedStringArray("one_hand_node", "two_hand_node", "display_card", "highlight_manager", "board")]
 script = ExtResource("1_jel06")
 card_scene = ExtResource("2_hpi8n")
-hand_node = NodePath("../CanvasLayer/Hand")
+one_hand_node = NodePath("../CanvasLayer/Hand")
+two_hand_node = NodePath("../CanvasLayer/Hand2")
 display_card = NodePath("../CanvasLayer/DisplayCard")
 highlight_manager = NodePath("../Highlight")
 board = NodePath("../Board")
@@ -24,20 +25,27 @@ tile_set = ExtResource("3_hpi8n")
 script = ExtResource("4_sfx7y")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
-position = Vector2(128, -103)
+position = Vector2(0, -96)
 zoom = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
 
 [node name="Hand" type="HBoxContainer" parent="CanvasLayer" unique_id=1291371704]
-anchors_preset = 12
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -200.0
-offset_bottom = -40.0
-grow_horizontal = 2
+offset_left = 8.0
+offset_top = -170.0
+offset_right = 584.0
+offset_bottom = -10.0
 grow_vertical = 0
+alignment = 1
+
+[node name="Hand2" type="HBoxContainer" parent="CanvasLayer" unique_id=1509220280]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 584.0
+offset_bottom = 168.0
 alignment = 1
 
 [node name="DisplayCard" parent="CanvasLayer" unique_id=1714148958 instance=ExtResource("2_hpi8n")]

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://djr15rbcwsvor"]
+
+[ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_4dopo"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_p5wha"]
+[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_dsml5"]
+[ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="4_p5wha"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsml5"]
+atlas = ExtResource("4_p5wha")
+region = Rect2(128, 0, 32, 0)
+
+[resource]
+script = ExtResource("2_p5wha")
+name = "White Mage"
+sprite = SubResource("AtlasTexture_dsml5")
+damage_type = 4
+attack = 1
+move = 2
+metadata/_custom_type_script = "uid://27ptawmf3pgk"

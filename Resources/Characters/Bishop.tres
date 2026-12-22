@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_3mlwf"]
 [ext_resource type="Script" uid="uid://383xxf8dcl4b" path="res://Scripts/square_pathfinding.gd" id="2_4bt42"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_ol6vd"]
-[ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="4_yblwb"]
+[ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="4_3mlwf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bt42"]
+atlas = ExtResource("4_3mlwf")
+region = Rect2(32, 0, 32, 0)
 
 [resource]
 script = ExtResource("2_4bt42")
 name = "Bishop"
-sprite = ExtResource("4_yblwb")
+sprite = SubResource("AtlasTexture_4bt42")
 damage_type = 2
 move = 4
-movement_type = 2
-attack_type = 2
 node_size = Vector2(0.2, 0.2)
 metadata/_custom_type_script = "uid://383xxf8dcl4b"

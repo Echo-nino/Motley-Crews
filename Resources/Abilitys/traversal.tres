@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://ddofv4nxwo22s"]
+
+[ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_epcf4"]
+
+[resource]
+script = ExtResource("1_epcf4")
+name = "Traversal"
+description = "Move and Attack diagonally"
+metadata/_custom_type_script = "uid://mpj7nurwwrye"

@@ -1,6 +1,6 @@
 extends Control
 
-
+var hand_manager: Control
 @export var data: Character
 
 var character_node: Node2D
@@ -16,14 +16,15 @@ var current_life: int
 
 @export var special_action_header: Label
 @export var special_action_button: Button
-var special_action_buttons: Array[Button] = []
+var special_action_buttons: Dictionary[Button, SpecialAction] = {}
 
 
 @export var ability_header: Label
 @export var ability_label: Label
 var ability_labels: Array[Label] = []
 
-func SetData(_data: Character, _life: int):
+func SetData(_hand_manager: Control, _data: Character, _life: int):
+	hand_manager = _hand_manager
 	data = _data
 	current_life = _life
 	
@@ -46,11 +47,13 @@ func SetData(_data: Character, _life: int):
 	special_action_buttons.clear()
 	
 	for i in data.special_actions:
-		var button = special_action_button.duplicate()
+		var button: Button = special_action_button.duplicate()
 		special_action_button.get_parent().add_child(button)
-		special_action_buttons.append(button)
+		special_action_buttons.get_or_add(button, i)
 		button.visible = true
 		button.text = "- " + i.name
+		if hand_manager != null:
+			button.pressed.connect(hand_manager.PerformSpecialAction.bind(self, special_action_buttons[button]))
 		
 	#Abilitys
 	if data.abilitys.size() > 0:

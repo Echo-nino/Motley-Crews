@@ -3,16 +3,18 @@ extends Control
 
 @export var all_cards: Array[Character]
 var all_card_nodes: Dictionary[Character, Control] = {}
-@export var all_cards_container: VBoxContainer
+@export var all_cards_container: GridContainer
 @export var card_scene: PackedScene
 
 @export var display_card: Control
 var mouse_over_card: Control
 
 @export var max_selected_cards: int = 5
-var selected_cards: Dictionary[Character, Control] = {}
+var player_one_selected_cards: Dictionary[Character, Control] = {}
+var player_two_selected_cards: Dictionary[Character, Control] = {}
 var mouse_over_selected_card: Control
-@export var selected_cards_container: Container
+@export var player_one_selected_cards_container: Container
+@export var player_two_selected_cards_container: Container
 
 func _ready() -> void:
 	GameGlobal.card_selection_manager = self
@@ -48,39 +50,52 @@ func _on_mouse_exited_selected_card(card:Control):
 		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Primary Input"):
-		if mouse_over_card != null:
-			SelectCard(mouse_over_card.data)
+		if mouse_over_card != null && !player_one_selected_cards.has(mouse_over_card.data):
+			SelectCard(mouse_over_card.data, true)
 		elif mouse_over_selected_card != null:
 			DeselectCard(mouse_over_selected_card.data)
 			
-func SelectCard(card: Character):
-	if selected_cards.size() >= max_selected_cards:
-		return
-		
-	if selected_cards.has(card):
-		return
+	if event.is_action_pressed("Secondary Input"):
+		if mouse_over_card != null && !player_two_selected_cards.has(mouse_over_card.data):
+			SelectCard(mouse_over_card.data, false)
+		elif mouse_over_selected_card != null:
+			DeselectCard(mouse_over_selected_card.data)
+	
+			
+func SelectCard(card: Character, ones: bool):
 		
 	
 	var a = card_scene.instantiate()
-	selected_cards_container.add_child(a)
 	a.SetData(card)
 	
-	selected_cards.get_or_add(card, a)
+	if ones:
+		player_one_selected_cards.get_or_add(card, a)
+		player_one_selected_cards_container.add_child(a)
+	elif !ones:
+		player_two_selected_cards.get_or_add(card, a)
+		player_two_selected_cards_container.add_child(a)
 	
 	a.mouse_entered.connect(_on_mouse_entered_selected_card.bind(a))
 	a.mouse_exited.connect(_on_mouse_exited_selected_card.bind(a))
 	
 func DeselectCard(card: Character):
-	selected_cards[card].queue_free()
-	
-	selected_cards.erase(card)
+	if player_one_selected_cards.has(card):
+		player_one_selected_cards[card].queue_free()
+		player_one_selected_cards.erase(card)
+		
+	elif player_two_selected_cards.has(card):
+		player_two_selected_cards[card].queue_free()
+		player_two_selected_cards.erase(card)
 	
 
 	
 
 
 func _on_button_pressed() -> void:
-	var cards: Dictionary[Character, Vector2i] = {}
-	for i in selected_cards:
-		cards.get_or_add(i, Vector2i(-1, -1))
-	GameGlobal.change_position_selection_scene(cards)
+	var player_one_cards: Dictionary[Character, Vector2i] = {}
+	var player_two_cards: Dictionary[Character, Vector2i] = {}
+	for i in player_one_selected_cards:
+		player_one_cards.get_or_add(i, Vector2i(-1, -1))
+	for i in player_two_selected_cards:
+		player_two_cards.get_or_add(i, Vector2i(-1, -1))
+	GameGlobal.change_position_selection_scene(player_one_cards, player_two_cards)

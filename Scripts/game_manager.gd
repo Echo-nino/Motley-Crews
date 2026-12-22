@@ -1,8 +1,8 @@
 extends Node2D
 
 enum game_states{
-	placing_characters,
 	selecting_character,
+	choosing_special_action_coords,
 	choosing_actions,
 	performing_actions,
 	changing_turns
@@ -38,10 +38,12 @@ enum game_states{
 #@export var starting_player_one_characters: Dictionary[Vector2i, Character]
 #@export var starting_player_two_characters: Dictionary[Vector2i, Character]
 @export var character_scene: PackedScene
-@export var card_scene: PackedScene
+#@export var card_scene: PackedScene
 
-@export var hand_node: Control
-var all_cards: Array[Control]
+#@export var one_hand_node: Control
+#@export var two_hand_node: Control
+#var all_cards: Array[Control]
+@export var hand_manager: Control
 
 @export var game_board: TileMapLayer
 @export var highlight_tilemap: TileMapLayer
@@ -57,6 +59,8 @@ var current_target_entity: Node2D = null
 
 var current_target_coords: Vector2i = Vector2i(-1, -1)
 
+signal special_action_coords(coords: Vector2i)
+
 @export_category("Debug")
 
 @export var game_state_label: Label
@@ -67,17 +71,14 @@ var current_target_coords: Vector2i = Vector2i(-1, -1)
 
 func _enter_tree() -> void:
 	GameGlobal.game_scene_manager = self
-	InstantiateCards(GameGlobal.player_cards)
-	
-func InstantiateCards(cards: Dictionary[Character, Vector2i]):
-	for i in cards:
-		var card = card_scene.instantiate()
-		hand_node.add_child(card)
-		all_cards.append(card)
-		card.SetData(i, i.life)
-		card.character_node = InstantiateCharacter(i, cards[i])
+	hand_manager.game_manager = self
+	hand_manager.highlight_controller = highlight_tilemap
+	hand_manager.InstantiateCards(GameGlobal.player_one_cards, GameGlobal.player_two_cards)
+	hand_manager.DisableSpecialActionButtons(!is_player_one_turn)
+	hand_manager.EnableSpecialActionButtons(is_player_one_turn)
+
 #
-func InstantiateCharacter(character: Character, coords: Vector2i):
+func InstantiateCharacter(character: Character, coords: Vector2i, player_one: bool):
 	#this is duplicate code but i don't care!
 	#instantiate all player one characters
 	
@@ -85,7 +86,7 @@ func InstantiateCharacter(character: Character, coords: Vector2i):
 	add_child(a)
 				
 	a.position = game_board.map_to_local(coords)
-	a.Instantiate(character, coords)
+	a.Instantiate(character, coords, player_one)
 	a.death.connect(KillCharacter)
 	all_entitys.get_or_add(coords, a)
 	return a
@@ -142,6 +143,9 @@ func ChangeTurn():
 	is_player_one_turn = !is_player_one_turn
 	game_state = game_states.selecting_character
 	
+	hand_manager.DisableSpecialActionButtons(!is_player_one_turn)
+	hand_manager.EnableSpecialActionButtons(is_player_one_turn)
+	
 	
 	CheckGameState()
 	
@@ -158,10 +162,17 @@ func GameInput(target_coords: Vector2i):
 	if current_target_coords != target_coords:
 		current_target_coords = target_coords
 		#print_debug(current_target_coords)
-		
+	
+	
 	#HighLightBasedOnCoords(target_coords)
 	
 	if Input.is_action_just_pressed("Primary Input"):
+		if game_state == game_states.choosing_special_action_coords:
+			if AreCoordsValidEntityCoords(target_coords) == "SUCCESS":
+				special_action_coords.emit(target_coords)
+				print_debug("test")
+			return
+		
 		if game_state == game_states.selecting_character:
 			var selected = AttemptSelectEntityAtCoords(target_coords)
 			print_debug(selected)
@@ -302,11 +313,12 @@ func MoveEntityToCoords(entity: Node2D, path: Array[Vector2i]):
 		
 		#print_debug(target_pos_x_distance)
 		print_debug(target_pos_distance)
+		entity.position = target_pos
 		
-		var tween = get_tree().create_tween()
+		#var tween = get_tree().create_tween()
 		
 		#tween.tween_property(entity, "position", target_pos_x, 0.1*target_pos_x_distance)
-		await tween.tween_property(entity, "position", target_pos, 0.3*target_pos_distance).finished
+		#await tween.tween_property(entity, "position", target_pos, 0.3*target_pos_distance).finished
 		
 func AttemptAttackEntityAtCoords(entity: Node2D, target_coords: Vector2i) -> String:
 	#if there is not an entity
@@ -341,11 +353,16 @@ func AttackEntityAtCoords(entity: Node2D, target_coords: Vector2i):
 	entity_to_attack.Damage(entity.data.attack, entity.data.damage_type)
 	
 	pass
+	
+func PerformSpecialAction(entity: Vector2i, action: SpecialAction):
+	action.Action(self, all_entitys[entity])
 		
 func AreCoordsValidEntityCoords(target_coords: Vector2i) -> String:
 	if AreCoordsOnTerrain(target_coords) == "FAILURE":
 		return "FAILURE"
 	if game_board.get_cell_tile_data(target_coords).get_custom_data("Wall"):
+		return "FAILURE"
+	if occupied_cells.has(target_coords):
 		return "FAILURE"
 	return "SUCCESS"
 					
