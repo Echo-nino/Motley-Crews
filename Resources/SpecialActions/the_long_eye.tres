@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TheLongEye" format=3 uid="uid://m6kf2luib336"]
+
+[ext_resource type="Script" uid="uid://cfgxxcdlrg0ce" path="res://Scripts/SpecialActions/the_long_eye.gd" id="1_p5t78"]
+
+[resource]
+script = ExtResource("1_p5t78")
+damage = 1
+name = "The Long eye"
+description = "Shoot'm boy!"
+metadata/_custom_type_script = "uid://cfgxxcdlrg0ce"

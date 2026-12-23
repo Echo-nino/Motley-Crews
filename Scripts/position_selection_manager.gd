@@ -98,8 +98,7 @@ func SelectCoords(card: Control, coords: Vector2i):
 	elif two_unplaced_cards.has(card):
 		two_unplaced_cards.erase(card)
 		
-	if one_unplaced_cards.size() <= 0 && two_unplaced_cards.size() <= 0:
-		StartGame(player_one_selected_character_coords, player_two_selected_character_coords)
+	
 	
 	#ChangeTurn()
 	
@@ -191,3 +190,8 @@ func HideCard(card: Control):
 		#if two_unplaced_cards.size() <= 0:
 			#print_debug("2"+str(two_unplaced_cards))
 			#ChangeTurn()
+
+
+func _on_button_pressed() -> void:
+	if one_unplaced_cards.size() <= 0 && two_unplaced_cards.size() <= 0:
+		StartGame(player_one_selected_character_coords, player_two_selected_character_coords)

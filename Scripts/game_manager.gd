@@ -17,7 +17,9 @@ enum game_states{
 @export var is_player_one_turn: bool = true:
 	set(value):
 		turn_label.text = "Player Turn: "+str(value)
+		
 		is_player_one_turn = value
+		
 
 @export var has_piece_moved:bool = false:
 	set(value):
@@ -29,6 +31,9 @@ enum game_states{
 	set(value):
 		print_debug("has_piece_actioned")
 		has_actioned_label.text = "Has Actioned: "+str(value)
+		if value:
+			hand_manager.DisableSpecialActionButtons(is_player_one_turn)
+		
 		has_piece_actioned = value
 	#set(value):
 		#if value == true:
@@ -50,6 +55,8 @@ enum game_states{
 
 @onready var all_entitys: Dictionary[Vector2i, Node2D]
 signal win_signal(is_one: bool)
+var one_captured_pieces: Dictionary[Vector2i, Node2D]
+var two_captured_pieces: Dictionary[Vector2i, Node2D]
 
 var occupied_cells: Dictionary[Vector2i, Node2D]:
 	get:
@@ -60,6 +67,10 @@ var current_target_entity: Node2D = null
 var current_target_coords: Vector2i = Vector2i(-1, -1)
 
 signal special_action_coords(coords: Vector2i)
+var performing_special_action: SpecialAction
+var entity_performing_special_action: Node2D
+
+@export var win_label: Label
 
 @export_category("Debug")
 
@@ -92,9 +103,9 @@ func InstantiateCharacter(character: Character, coords: Vector2i, player_one: bo
 	return a
 		
 func CheckGameState():
-	if has_piece_actioned == true && has_piece_moved == true:
-		#game_state = game_states.performing_actions
-		game_state = game_states.changing_turns
+	#if has_piece_actioned == true && has_piece_moved == true:
+		##game_state = game_states.performing_actions
+		#game_state = game_states.changing_turns
 		
 	WinCondition()
 		
@@ -104,25 +115,46 @@ func WinCondition():
 	var one_win: bool = false
 	var two_win: bool = false
 	
+	
+	
 	for i in all_entitys:
 		if all_entitys[i].is_player_one:
 			one_entitys.get_or_add(i, all_entitys[i])
 		else:
 			two_entitys.get_or_add(i, all_entitys[i])
 			
-	var all_one_dead: bool = true
-	for j in one_entitys:
-		if j != Vector2i(-1, -1):
-			all_one_dead = false
-	if all_one_dead == true:
-		two_win = true
-	
-	var all_two_dead: bool = true
-	for j in two_entitys:
-		if j != Vector2i(-1, -1):
-			all_two_dead = false
-	if all_two_dead == true:
+	if two_entitys.size() == 1:
+		if one_captured_pieces.size() >= two_entitys.size():
+			one_win = true
+	elif two_entitys.size() >= 1:
+		if one_captured_pieces.size() >= two_entitys.size()-1:
+			one_win = true
+	elif one_entitys.size() == 1:
+		if two_captured_pieces.size() >= one_entitys.size():
+			two_win = true
+	elif one_entitys.size() >= 1:
+		if two_captured_pieces.size() >= one_entitys.size()-1:
+			two_win = true
+		
+		
+	if one_captured_pieces.size() >= two_entitys.size()-1 && two_entitys.size() != 1:
 		one_win = true
+	elif two_captured_pieces.size() >= one_entitys.size()-1 && one_entitys.size() != 1:
+		two_win = true
+			
+	#var all_one_dead: bool = true
+	#for j in one_entitys:
+		#if j != Vector2i(-1, -1):
+			#all_one_dead = false
+	#if all_one_dead == true:
+		#two_win = true
+	#
+	#var all_two_dead: bool = true
+	#for j in two_entitys:
+		#if j != Vector2i(-1, -1):
+			#all_two_dead = false
+	#if all_two_dead == true:
+		#one_win = true
 		
 	if one_win:
 		win_signal.emit(true)
@@ -130,7 +162,10 @@ func WinCondition():
 		win_signal.emit(false)
 		
 func _on_win_signal(is_one: bool):
-	one_win_label.text = "Player One Win: "+str(is_one)
+	if is_one:
+		win_label.text = "Player One has Won!"
+	else:
+		win_label.text = "Player Two has Won!"
 
 func ChangeTurn():
 	
@@ -153,8 +188,8 @@ func ChangeTurn():
 func _process(_delta: float) -> void:
 	
 	GameInput(GetTargetCoords())
-	if Input.is_action_just_pressed("Secondary Input"):
-		ChangeTurn()
+	#if Input.is_action_just_pressed("Secondary Input"):
+		#ChangeTurn()
 	CheckGameState()
 	
 		
@@ -168,10 +203,9 @@ func GameInput(target_coords: Vector2i):
 	
 	if Input.is_action_just_pressed("Primary Input"):
 		if game_state == game_states.choosing_special_action_coords:
-			if AreCoordsValidEntityCoords(target_coords) == "SUCCESS":
+			if performing_special_action.ValidCoords(target_coords, self, entity_performing_special_action):
 				special_action_coords.emit(target_coords)
-				print_debug("test")
-			return
+				return
 		
 		if game_state == game_states.selecting_character:
 			var selected = AttemptSelectEntityAtCoords(target_coords)
@@ -333,8 +367,12 @@ func AttemptAttackEntityAtCoords(entity: Node2D, target_coords: Vector2i) -> Str
 	if !entity.attack_distances.has(target_coords):
 		return "FAILURE"
 		
-	#if outside reach
-	if entity.attack_distances[target_coords] > entity.data.reach:
+	##if outside reach
+	#if entity.attack_distances[target_coords] > entity.data.reach:
+		#return "FAILURE"
+		
+	#check if the cell is occupied
+	if !occupied_cells.has(target_coords):
 		return "FAILURE"
 		
 	#if on same team
@@ -355,7 +393,12 @@ func AttackEntityAtCoords(entity: Node2D, target_coords: Vector2i):
 	pass
 	
 func PerformSpecialAction(entity: Vector2i, action: SpecialAction):
+	if has_piece_actioned:
+		return
 	action.Action(self, all_entitys[entity])
+	performing_special_action = action
+	entity_performing_special_action = all_entitys[entity]
+	
 		
 func AreCoordsValidEntityCoords(target_coords: Vector2i) -> String:
 	if AreCoordsOnTerrain(target_coords) == "FAILURE":
@@ -405,3 +448,9 @@ func KillCharacter(coords: Vector2i, node: Node2D):
 	
 	node.visible = false
 	node.position = game_board.map_to_local(Vector2i(-1, -1))
+	
+	if node.is_player_one:
+		two_captured_pieces.get_or_add(coords, node)
+	else:
+		one_captured_pieces.get_or_add(coords, node)
+	hand_manager.AddCapturedCharacter(node.is_player_one, node.data)

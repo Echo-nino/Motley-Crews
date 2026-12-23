@@ -57,7 +57,7 @@ var enum_to_direction: Dictionary = {
 	direction_types.Queen: directions_queen
 	}
 	
-func DistancesWithDirections(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, directions: direction_types) -> Dictionary[Vector2i, int]:
+func DistancesWithDirections(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types, ignore_walls: bool, ignore_characters: bool) -> Dictionary[Vector2i, int]:
 		
 	var dir = enum_to_direction[directions]
 		
@@ -68,6 +68,14 @@ func DistancesWithDirections(current_coords:Vector2i, game_tile_map_layer: TileM
 		for i in 8:
 			var coords = current_coords+d*i
 			if used_cells.has(coords):
+				if !ignore_walls:
+					if game_tile_map_layer.get_cell_tile_data(coords).get_custom_data("Wall"):
+						break
+				if !ignore_characters:
+					if occupied_cells.has(coords) && coords != current_coords:
+						all_cells.get_or_add(coords, i)
+						break
+				
 				all_cells.get_or_add(coords, i)
 	
 	
@@ -153,7 +161,7 @@ func MoveDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMa
 			
 			#check if the tile is on the board
 			if !used_cells.has(cell):
-				continue
+				break
 				
 			#check if the cell is occupied except by the character being moved
 			if occupied_cells.has(cell):
@@ -162,11 +170,11 @@ func MoveDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMa
 			
 			#Check if it is a wall
 			if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
-				continue
+				break
 				
 			#check if it is greater than move
 			if i > move:
-				continue
+				break
 				
 			
 				
@@ -187,26 +195,25 @@ func AttackDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: Tile
 			
 			#check if the tile is on the board
 			if !used_cells.has(cell):
-				continue
+				break
 				
 			
 			
 			#Check if it is a wall
 			if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
-				continue
+				break
 				
 			#check if it is greater than reach
 			if i > reach:
-				continue
+				break
 				
 				
 			#check if the cell is occupied except by the character being moved
 			if occupied_cells.has(cell):
 				if cell != current_coords:
 					reachable_cells.get_or_add(cell, i)
-					break
 		
-	
+	print_debug(reachable_cells)
 	return reachable_cells
 
 

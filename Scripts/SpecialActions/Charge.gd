@@ -4,6 +4,14 @@ class_name Charge
 @export var move_range: int
 @export var damage: int
 
+func ValidCoords(coords: Vector2i, game_manager: Node2D, entity: Node2D) -> bool:
+	
+	if game_manager.game_board.get_cell_tile_data(coords).get_custom_data("Wall"):
+		return false
+	if game_manager.occupied_cells.has(coords):
+		return false
+	return true
+
 func Action(game_manager: Node2D, entity: Node2D):
 	
 	if game_manager.has_piece_moved:
@@ -15,7 +23,7 @@ func Action(game_manager: Node2D, entity: Node2D):
 	var current_coords = entity.current_coords
 	game_manager.game_state = game_manager.game_states.choosing_special_action_coords
 	
-	var move_distances = entity.data.DistancesWithDirections(current_coords, game_manager.game_board, entity.data.direction_types.Normal)
+	var move_distances = entity.data.DistancesWithDirections(current_coords, game_manager.game_board, game_manager.occupied_cells, entity.data.direction_types.Normal, false, true)
 	var in_range_distances: Array[Vector2i] = []
 	var coords_to_damage: Array[Vector2i]
 	for i in move_distances:

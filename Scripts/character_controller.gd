@@ -4,6 +4,8 @@ extends Node2D
 var current_life: int:
 	set(value):
 		current_life = value
+		
+
 
 
 
@@ -23,6 +25,7 @@ func Instantiate(char_data: Character, char_current_coords: Vector2i, player_one
 	$Sprite2D.texture = data.sprite
 	$Sprite2D.scale = data.node_size#testing
 	current_life = data.life
+	$Label.text = str(current_life)
 	is_player_one = player_one
 	
 	current_coords = char_current_coords
@@ -31,14 +34,14 @@ func Damage(damage: int, type: damage_type_class.damage_types):
 	var extra_damage: int = 0
 	for i in data.abilitys:
 		if i is ExtraDamage:
-			if i.from_type == type:
-				extra_damage += i.amount
+			for t in i.from_type:
+				if t == type:
+					extra_damage += i.amount
 	var final_damage = damage + extra_damage
 	
 	current_life -= final_damage
-	print_debug(current_life)
+	$Label.text = str(current_life)
 	if current_life <= 0:
 		death.emit(current_coords, self)
-	print_debug(damage_type_class.damage_types.keys()[type])
 	
 	

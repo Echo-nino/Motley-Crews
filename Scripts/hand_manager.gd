@@ -11,6 +11,23 @@ var all_cards: Array[Control]
 
 var mouse_is_over_card: Control
 
+@export var captured_hand_one: Control
+@export var captured_hand_two: Control
+
+@export var character_display_scene: PackedScene = preload("res://Scenes/character_display.tscn")
+var one_captured_pieces: Dictionary[Control, Character]
+var two_captured_pieces: Dictionary[Control, Character]
+
+func AddCapturedCharacter(one: bool, data: Character):
+	var a = character_display_scene.instantiate()
+	a.SetData(data)
+	if !one:
+		captured_hand_one.add_child(a)
+		one_captured_pieces.get_or_add(a, data)
+	else:
+		captured_hand_two.add_child(a)
+		two_captured_pieces.get_or_add(a, data)
+
 func InstantiateCards(player_one_cards: Dictionary[Character, Vector2i], player_two_cards: Dictionary[Character, Vector2i]):
 	for i in player_one_cards:
 		var card = card_scene.instantiate()
