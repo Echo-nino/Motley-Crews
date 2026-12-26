@@ -35,6 +35,7 @@ signal turn_changed(is_player_one: bool)
 			hand_manager.DisableSpecialActionButtons(is_player_one_turn)
 		
 		has_piece_actioned = value
+		CheckGameState()
 	#set(value):
 		#if value == true:
 			#has_piece_moved = true
@@ -110,7 +111,7 @@ func CheckGameState():
 	#if has_piece_actioned == true && has_piece_moved == true:
 		##game_state = game_states.performing_actions
 		#game_state = game_states.changing_turns
-		
+	print_debug("TESTTYYYY")
 	WinCondition()
 		
 func WinCondition():
@@ -123,11 +124,14 @@ func WinCondition():
 	
 	for i in all_entitys:
 		if all_entitys[i].is_player_one:
-			if !all_entitys[i].is_dead:
-				one_entitys.get_or_add(i, all_entitys[i])
+			one_entitys.get_or_add(i, all_entitys[i])
 		else:
-			if !all_entitys[i].is_dead:
-				two_entitys.get_or_add(i, all_entitys[i])
+			two_entitys.get_or_add(i, all_entitys[i])
+	
+	print_debug(one_starting_number_of_pieces)
+	print_debug(one_entitys.size())
+	print_debug(two_starting_number_of_pieces)
+	print_debug(two_entitys.size())
 			
 	#No more controlled pieces
 	if one_entitys.size() <= 0:
@@ -136,16 +140,16 @@ func WinCondition():
 		one_win = true
 	
 	if one_starting_number_of_pieces == 1:
-		if one_entitys.size() <= 0:
+		if one_dead_pieces.size() == one_starting_number_of_pieces:
 			two_win = true
 	elif one_starting_number_of_pieces > 1:
-		if one_entitys.size() <= 1:
+		if one_dead_pieces.size() >= one_starting_number_of_pieces-1:
 			two_win = true
-	elif two_starting_number_of_pieces == 1:
-		if two_entitys.size() <= 0:
+	if two_starting_number_of_pieces == 1:
+		if two_dead_pieces.size() == two_starting_number_of_pieces:
 			one_win = true
 	elif two_starting_number_of_pieces > 1:
-		if two_entitys.size() <= 1:
+		if two_dead_pieces.size() >= two_starting_number_of_pieces-1:
 			one_win = true
 			
 			
@@ -220,10 +224,12 @@ func _process(_delta: float) -> void:
 	GameInput(GetTargetCoords())
 	#if Input.is_action_just_pressed("Secondary Input"):
 		#ChangeTurn()
-	CheckGameState()
+	#CheckGameState()
 	
 		
 func GameInput(target_coords: Vector2i):
+	
+	
 	if current_target_coords != target_coords:
 		current_target_coords = target_coords
 		#print_debug(current_target_coords)
@@ -423,8 +429,7 @@ func AttemptAttackEntityAtCoords(entity: Node2D, target_coords: Vector2i) -> Str
 	return "SUCCESS"
 	
 func AttackEntityAtCoords(entity: Node2D, target_coords: Vector2i):
-	has_piece_actioned = true
-	has_piece_moved = true
+	
 	
 	var entity_to_attack = all_entitys[target_coords]
 	
@@ -437,7 +442,8 @@ func AttackEntityAtCoords(entity: Node2D, target_coords: Vector2i):
 	
 	entity_to_attack.Damage(attack_damage, entity.data.damage_type)
 	
-	pass
+	has_piece_actioned = true
+	has_piece_moved = true
 	
 func PerformSpecialAction(entity: Vector2i, action: SpecialAction, card: Control):
 	if has_piece_actioned:
@@ -506,10 +512,19 @@ func KillCharacter(coords: Vector2i, node: Node2D):
 	#hand_manager.FreeCard(node.data, node.is_player_one)
 	hand_manager.SetDeadCard(node, node.is_player_one)
 	
-	if node.is_player_one:
-		one_dead_pieces.append(node.data)
-	else:
-		two_dead_pieces.append(node.data)
+	for i in hand_manager.one_hand_node.get_children():
+		if i.character_node == node:
+			#if i.starting_is_player_one == starting_is_player_one:
+				if i.starting_is_player_one:
+					one_dead_pieces.append(node.data)
+				else:
+					two_dead_pieces.append(node.data)
+	
+	#if node.is_player_one:
+		#one_dead_pieces.append(node.data)
+		#
+	#else:
+		#two_dead_pieces.append(node.data)
 		
 		
 	
@@ -520,7 +535,6 @@ func KillCharacter(coords: Vector2i, node: Node2D):
 	
 	#node.visible = false
 	#node.position = game_board.map_to_local(Vector2i(-1, -1))
-	
 	
 	
 func AnimateCharacter(coords: Vector2i, card: Control, life: int, is_player_one: bool):

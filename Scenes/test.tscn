@@ -75,12 +75,17 @@ theme_override_constants/margin_bottom = 10
 layout_mode = 2
 script = ExtResource("7_5wyu1")
 card_scene = ExtResource("6_i3aeo")
-one_hand_node = NodePath("Hand")
-two_hand_node = NodePath("Hand2")
+one_hand_node = NodePath("ScrollContainer2/Hand")
+two_hand_node = NodePath("ScrollContainer/Hand2")
 
-[node name="Hand2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1626578113]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=738130638]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
+
+[node name="Hand2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control/ScrollContainer" unique_id=1626578113]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1608763700]
@@ -102,9 +107,14 @@ text = "Pass turn"
 [node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=1886483492]
 layout_mode = 2
 
-[node name="Hand" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1291371704]
+[node name="ScrollContainer2" type="ScrollContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1035430998]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control/ScrollContainer2" unique_id=1291371704]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 1
 
 [connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]

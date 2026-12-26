@@ -75,14 +75,20 @@ func SetDeadCard(node: Node2D, is_player_one: bool):
 			if i.character_node == node:
 				#if i.starting_is_player_one == starting_is_player_one:
 					i.Death()
-					one_dead_pieces.get_or_add(i, i.data)
+					if i.starting_is_player_one:
+						one_dead_pieces.get_or_add(i, i.data)
+					else:
+						two_dead_pieces.get_or_add(i, i.data)
 					i.clicked.connect(OneCapturedPieceClicked)
 	else:
 		for i in two_hand_node.get_children():
 			if i.character_node == node:
 				#if i.starting_is_player_one == starting_is_player_one:
 					i.Death()
-					two_dead_pieces.get_or_add(i, i.data)
+					if i.starting_is_player_one:
+						one_dead_pieces.get_or_add(i, i.data)
+					else:
+						two_dead_pieces.get_or_add(i, i.data)
 					i.clicked.connect(TwoCapturedPieceClicked)
 				
 
@@ -139,11 +145,13 @@ func FreeCard(node: Node2D, is_player_one: bool):
 		for i in one_hand_node.get_children():
 			#if i.starting_is_player_one == starting_is_player_one:
 				if i.character_node == node:
+					all_cards.erase(i)
 					i.queue_free()
 	else:
 		for i in two_hand_node.get_children():
 			#if i.starting_is_player_one == starting_is_player_one:
 				if i.character_node == node:
+					all_cards.erase(i)
 					i.queue_free()
 		
 func PerformSpecialAction(card: Control, action: SpecialAction):

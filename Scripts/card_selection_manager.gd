@@ -30,13 +30,13 @@ func _ready() -> void:
 		a.mouse_exited.connect(_on_mouse_exited_card.bind(a))
 		
 func _on_mouse_entered_card(card: Control):
-	mouse_over_card = card
-	display_card.SetData(card.data)
+		mouse_over_card = card
+		#display_card.SetData(card.data)
 	
 func _on_mouse_exited_card(card:Control):
 	if mouse_over_card == card:
 		mouse_over_card = null
-		display_card.ClearData()
+		#display_card.ClearData()
 		
 func _on_mouse_entered_selected_card(card: Control):
 	mouse_over_selected_card = card
@@ -50,21 +50,28 @@ func _on_mouse_exited_selected_card(card:Control):
 		
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Primary Input"):
-		if mouse_over_card != null && !player_one_selected_cards.has(mouse_over_card.data):
-			SelectCard(mouse_over_card.data, true)
-		elif mouse_over_selected_card != null && player_one_selected_cards.values().has(mouse_over_selected_card):
-			DeselectCard(mouse_over_selected_card.data, true)
-		print_debug(player_one_selected_cards.has(mouse_over_selected_card))
+		if mouse_over_card != null:
+			display_card.SetData(mouse_over_card.data)
+	#if event.is_action_pressed("Primary Input"):
+		#if mouse_over_card != null && !player_one_selected_cards.has(mouse_over_card.data):
+			#SelectCard(mouse_over_card.data, true)
+		#elif mouse_over_selected_card != null && player_one_selected_cards.values().has(mouse_over_selected_card):
+			#DeselectCard(mouse_over_selected_card.data, true)
 			
-	if event.is_action_pressed("Secondary Input"):
-		if mouse_over_card != null && !player_two_selected_cards.has(mouse_over_card.data):
-			SelectCard(mouse_over_card.data, false)
-		elif mouse_over_selected_card != null && player_two_selected_cards.values().has(mouse_over_selected_card):
-			DeselectCard(mouse_over_selected_card.data, false)
-	
+	#if event.is_action_pressed("Secondary Input"):
+		#if mouse_over_card != null && !player_two_selected_cards.has(mouse_over_card.data):
+			#SelectCard(mouse_over_card.data, false)
+		#elif mouse_over_selected_card != null && player_two_selected_cards.values().has(mouse_over_selected_card):
+			#DeselectCard(mouse_over_selected_card.data, false)
 			
 func SelectCard(card: Character, ones: bool):
 		
+	if ones:
+		if player_one_selected_cards.has(card):
+			return
+	else:
+		if player_two_selected_cards.has(card):
+			return
 	
 	var a = card_scene.instantiate()
 	a.SetData(card)
@@ -102,3 +109,13 @@ func _on_button_pressed() -> void:
 	for i in player_two_selected_cards:
 		player_two_cards.get_or_add(i, Vector2i(-1, -1))
 	GameGlobal.change_position_selection_scene(player_one_cards, player_two_cards)
+
+
+func _on_button_2_pressed() -> void:
+	if display_card.data != null:
+		SelectCard(display_card.data, true)
+
+
+func _on_button_3_pressed() -> void:
+	if display_card.data != null:
+		SelectCard(display_card.data, false)

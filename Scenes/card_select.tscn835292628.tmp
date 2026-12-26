@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://b2nww6ejm54v4"]
+
+[ext_resource type="Script" uid="uid://dtsqn5s0peino" path="res://Scripts/card_selection_manager.gd" id="1_wtq7l"]
+[ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_4ixgk"]
+[ext_resource type="PackedScene" uid="uid://c3vegqr5bspco" path="res://Scenes/display_card.tscn" id="3_bsms5"]
+[ext_resource type="Resource" uid="uid://b027py0sru57x" path="res://Resources/Characters/Knight.tres" id="3_lhgkj"]
+[ext_resource type="Resource" uid="uid://cmsedbfjr165l" path="res://Resources/Characters/Arbalist.tres" id="3_yvkph"]
+[ext_resource type="Resource" uid="uid://utaree3jed2" path="res://Resources/Characters/Barbarian.tres" id="4_i51ib"]
+[ext_resource type="Resource" uid="uid://ormnekhfrpqv" path="res://Resources/Characters/BlackMage.tres" id="6_pyjiu"]
+[ext_resource type="Resource" uid="uid://djr15rbcwsvor" path="res://Resources/Characters/WhiteMage.tres" id="7_gvrvm"]
+[ext_resource type="PackedScene" uid="uid://b6ripahuub8em" path="res://Scenes/character_display.tscn" id="8_yvkph"]
+
+[node name="CardSelect" type="Control" unique_id=341514655 node_paths=PackedStringArray("all_cards_container", "display_card", "player_one_selected_cards_container", "player_two_selected_cards_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_wtq7l")
+all_cards = Array[ExtResource("2_4ixgk")]([ExtResource("3_yvkph"), ExtResource("4_i51ib"), ExtResource("6_pyjiu"), ExtResource("3_lhgkj"), ExtResource("7_gvrvm")])
+all_cards_container = NodePath("All Cards/VBoxContainer/ScrollContainer/GridContainer")
+card_scene = ExtResource("8_yvkph")
+display_card = NodePath("DisplayCard")
+player_one_selected_cards_container = NodePath("SelectedCards/PlayerOneCards/VBoxContainer/ScrollContainer/VBoxContainer")
+player_two_selected_cards_container = NodePath("SelectedCards/PlayerTwoCards/VBoxContainer/ScrollContainer/VBoxContainer")
+
+[node name="SelectedCards" type="HBoxContainer" parent="." unique_id=945284640]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 84.0
+offset_top = -138.0
+offset_right = 352.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(134, 142)
+alignment = 1
+
+[node name="PlayerOneCards" type="Panel" parent="SelectedCards" unique_id=400585417]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedCards/PlayerOneCards" unique_id=693715671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SelectedCards/PlayerOneCards/VBoxContainer" unique_id=1249003981]
+layout_mode = 2
+text = "Player One Cards"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SelectedCards/PlayerOneCards/VBoxContainer" unique_id=636843072]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedCards/PlayerOneCards/VBoxContainer/ScrollContainer" unique_id=1578583046]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PlayerTwoCards" type="Panel" parent="SelectedCards" unique_id=1159692149]
+layout_mode = 2
+size_flags_horizontal = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedCards/PlayerTwoCards" unique_id=1167159873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SelectedCards/PlayerTwoCards/VBoxContainer" unique_id=1269727179]
+layout_mode = 2
+text = "Player Two Cards"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SelectedCards/PlayerTwoCards/VBoxContainer" unique_id=1431987142]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedCards/PlayerTwoCards/VBoxContainer/ScrollContainer" unique_id=184933074]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="All Cards" type="Panel" parent="." unique_id=1560593093]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -461.0
+offset_top = -238.0
+offset_right = -193.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="All Cards" unique_id=541113112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="All Cards/VBoxContainer" unique_id=535396982]
+layout_mode = 2
+text = "All Cards"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="All Cards/VBoxContainer" unique_id=87219436]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="All Cards/VBoxContainer/ScrollContainer" unique_id=845521648]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2
+
+[node name="DisplayCard" parent="." unique_id=1714148958 instance=ExtResource("3_bsms5")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = -238.0
+offset_right = 74.00037
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons2" type="HBoxContainer" parent="." unique_id=1743617612]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = 154.0
+offset_right = 218.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Buttons2" unique_id=1768709584]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Start"
+
+[node name="Button2" type="Button" parent="Buttons2" unique_id=158889381]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Select"
+
+[node name="Button3" type="Button" parent="Buttons2" unique_id=586520195]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Select"
+
+[connection signal="pressed" from="Buttons2/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Buttons2/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Buttons2/Button3" to="." method="_on_button_3_pressed"]
