@@ -70,6 +70,7 @@ func TwoCapturedPieceClicked(card: Control):
 				#i.visible = true
 		
 func SetDeadCard(node: Node2D, is_player_one: bool):
+	
 	if is_player_one:
 		for i in one_hand_node.get_children():
 			if i.character_node == node:

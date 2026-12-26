@@ -33,10 +33,12 @@ var ability_labels: Array[Label] = []
 signal clicked(_cardcard: Control)
 
 
-func SetData(_hand_manager: Control, _data: Character, _life: int, starting_is_player_one: bool):
+func SetData(_hand_manager: Control, _data: Character, _life: int, _starting_is_player_one: bool):
 	hand_manager = _hand_manager
 	data = _data
 	current_life = _life
+	starting_is_player_one = _starting_is_player_one
+	is_player_one = _starting_is_player_one
 	
 	art.texture = data.sprite
 	display_name.text = data.name
