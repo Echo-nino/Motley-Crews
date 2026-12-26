@@ -1,0 +1,112 @@
+[gd_scene format=4 uid="uid://co8fyil6l71yq"]
+
+[ext_resource type="PackedScene" uid="uid://ctkv4mk6hgl7w" path="res://Scenes/Board.tscn" id="1_8od7v"]
+[ext_resource type="TileSet" uid="uid://dfchib0sqj1lr" path="res://Tilesets/highlight.tres" id="2_5wyu1"]
+[ext_resource type="Script" uid="uid://ubrynscwjpl6" path="res://Scripts/game_manager.gd" id="2_qc4db"]
+[ext_resource type="Script" uid="uid://dev4kkgm786ss" path="res://Scripts/highlight_controller.gd" id="3_0c07c"]
+[ext_resource type="PackedScene" uid="uid://q8refgls2fm6" path="res://Scenes/character_node.tscn" id="5_5wyu1"]
+[ext_resource type="PackedScene" uid="uid://b0qv7my81pcqe" path="res://Scenes/card.tscn" id="6_i3aeo"]
+[ext_resource type="Script" uid="uid://bnrrej8snbm5" path="res://Scripts/hand_manager.gd" id="7_5wyu1"]
+
+[node name="Test" type="Node2D" unique_id=1841886493]
+
+[node name="Board" parent="." unique_id=1153869952 instance=ExtResource("1_8od7v")]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAP//AAABAAAAAAABAP//AAACAAAAAAABAP7/AAABAAAAAAAAAPn/AAABAAAAAAAAAPr/AAACAAAAAAAAAPv/AAABAAAAAAAAAPz/AAACAAAAAAAAAP3/AAABAAAAAAAAAP7/AAACAAAAAAABAPn/AAACAAAAAAABAPr/AAABAAAAAAABAPv/AAACAAAAAAABAPz/AAABAAAAAAABAP3/AAACAAAAAAABAAAAAAABAAAAAAACAPn/AAABAAAAAAACAPr/AAACAAAAAAACAPv/AAABAAAAAAACAPz/AAACAAAAAAACAP3/AAADAAAAAAACAP7/AAACAAAAAAACAP//AAABAAAAAAACAAAAAAACAAAAAAADAPn/AAACAAAAAAADAPr/AAABAAAAAAADAPv/AAACAAAAAAADAPz/AAABAAAAAAADAP3/AAACAAAAAAADAP7/AAABAAAAAAADAP//AAACAAAAAAADAAAAAAABAAAAAAAEAPn/AAABAAAAAAAEAPr/AAACAAAAAAAEAPv/AAABAAAAAAAEAPz/AAACAAAAAAAEAP3/AAABAAAAAAAEAP7/AAACAAAAAAAEAP//AAABAAAAAAAEAAAAAAACAAAAAAAFAPn/AAACAAAAAAAFAPr/AAABAAAAAAAFAPv/AAACAAAAAAAFAPz/AAADAAAAAAAFAP3/AAACAAAAAAAFAP7/AAABAAAAAAAFAP//AAACAAAAAAAFAAAAAAABAAAAAAAGAPn/AAABAAAAAAAGAPr/AAACAAAAAAAGAPv/AAABAAAAAAAGAPz/AAACAAAAAAAGAP3/AAABAAAAAAAGAP7/AAACAAAAAAAGAP//AAABAAAAAAAGAAAAAAACAAAAAAAHAPn/AAACAAAAAAAHAPr/AAABAAAAAAAHAPv/AAACAAAAAAAHAPz/AAABAAAAAAAHAP3/AAACAAAAAAAHAP7/AAABAAAAAAAHAP//AAACAAAAAAAHAAAAAAABAAAAAAA=")
+
+[node name="Highlight" type="TileMapLayer" parent="." unique_id=1850423113]
+tile_set = ExtResource("2_5wyu1")
+script = ExtResource("3_0c07c")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=1795936180 node_paths=PackedStringArray("hand_manager", "game_board", "highlight_tilemap", "win_label", "game_state_label", "turn_label", "one_win_label", "has_moved_label", "has_actioned_label")]
+script = ExtResource("2_qc4db")
+character_scene = ExtResource("5_5wyu1")
+hand_manager = NodePath("../CanvasLayer/MarginContainer/Control")
+game_board = NodePath("../Board")
+highlight_tilemap = NodePath("../Highlight")
+win_label = NodePath("../CanvasLayer/MarginContainer/Control/HBoxContainer/Label")
+game_state_label = NodePath("../CanvasLayer/VBoxContainer/Game State")
+turn_label = NodePath("../CanvasLayer/VBoxContainer/Turn")
+one_win_label = NodePath("../CanvasLayer/VBoxContainer/OneWin")
+has_moved_label = NodePath("../CanvasLayer/VBoxContainer/Has Moved")
+has_actioned_label = NodePath("../CanvasLayer/VBoxContainer/Has Actioned")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1347290378]
+position = Vector2(0, -96)
+zoom = Vector2(2, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1050779530]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Game State" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=922359213]
+layout_mode = 2
+text = "Game State: selecting_character"
+
+[node name="Turn" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1551066100]
+layout_mode = 2
+text = "Player Turn: True"
+
+[node name="OneWin" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1242155446]
+layout_mode = 2
+text = "Player One Win:"
+
+[node name="Has Moved" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=111562124]
+layout_mode = 2
+text = "Has Moved: false"
+
+[node name="Has Actioned" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1083890137]
+layout_mode = 2
+text = "Has Actioned: false"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1415952323]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 576.0
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Control" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1704969794 node_paths=PackedStringArray("one_hand_node", "two_hand_node")]
+layout_mode = 2
+script = ExtResource("7_5wyu1")
+card_scene = ExtResource("6_i3aeo")
+one_hand_node = NodePath("Hand")
+two_hand_node = NodePath("Hand2")
+
+[node name="Hand2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1626578113]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1608763700]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=718211262]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Cancel Special Action"
+
+[node name="Button" type="Button" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=896398048]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Pass turn"
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=1886483492]
+layout_mode = 2
+
+[node name="Hand" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1291371704]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+alignment = 1
+
+[connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/Control/HBoxContainer/Button2" to="GameManager" method="CancelSpecialAction"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/Control/HBoxContainer/Button" to="GameManager" method="ChangeTurn"]

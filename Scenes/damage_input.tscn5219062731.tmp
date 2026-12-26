@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bm2tnb5od4kxa"]
+
+[ext_resource type="Script" uid="uid://bp1wd4me0vyey" path="res://Scripts/damage_input_controller.gd" id="1_hyntd"]
+
+[node name="DamageInput" type="Control" unique_id=124299775]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hyntd")
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=12620508]
+layout_mode = 0
+offset_right = 68.5
+offset_bottom = 31.0
+virtual_keyboard_type = 2
+
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]

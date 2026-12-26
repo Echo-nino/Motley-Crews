@@ -19,14 +19,14 @@ enum game_states{
 		turn_label.text = "Player Turn: "+str(value)
 		
 		is_player_one_turn = value
-		
+signal turn_changed(is_player_one: bool)
 
 @export var has_piece_moved:bool = false:
 	set(value):
 		print_debug("has_piece_moved")
 		has_moved_label.text = "Has Moved: "+str(value)
 		has_piece_moved = value
-		
+
 @export var has_piece_actioned: bool = false:
 	set(value):
 		print_debug("has_piece_actioned")
@@ -38,7 +38,6 @@ enum game_states{
 	#set(value):
 		#if value == true:
 			#has_piece_moved = true
-
 #@export var starting_characters: Dictionary[Vector2i, character]
 #@export var starting_player_one_characters: Dictionary[Vector2i, Character]
 #@export var starting_player_two_characters: Dictionary[Vector2i, Character]
@@ -55,8 +54,8 @@ enum game_states{
 
 @onready var all_entitys: Dictionary[Vector2i, Node2D]
 signal win_signal(is_one: bool)
-var one_captured_pieces: Dictionary[Vector2i, Node2D]
-var two_captured_pieces: Dictionary[Vector2i, Node2D]
+var one_dead_pieces: Array[Character]
+var two_dead_pieces: Array[Character]
 
 var occupied_cells: Dictionary[Vector2i, Node2D]:
 	get:
@@ -71,6 +70,8 @@ var performing_special_action: SpecialAction
 var entity_performing_special_action: Node2D
 
 @export var win_label: Label
+var one_starting_number_of_pieces: int
+var two_starting_number_of_pieces: int
 
 @export_category("Debug")
 
@@ -87,9 +88,11 @@ func _enter_tree() -> void:
 	hand_manager.InstantiateCards(GameGlobal.player_one_cards, GameGlobal.player_two_cards)
 	hand_manager.DisableSpecialActionButtons(!is_player_one_turn)
 	hand_manager.EnableSpecialActionButtons(is_player_one_turn)
+	one_starting_number_of_pieces = GameGlobal.player_one_cards.size()
+	two_starting_number_of_pieces = GameGlobal.player_two_cards.size()
 
 #
-func InstantiateCharacter(character: Character, coords: Vector2i, player_one: bool):
+func InstantiateCharacter(character: Character, coords: Vector2i, life: int, player_one: bool) -> Node2D:
 	#this is duplicate code but i don't care!
 	#instantiate all player one characters
 	
@@ -97,8 +100,9 @@ func InstantiateCharacter(character: Character, coords: Vector2i, player_one: bo
 	add_child(a)
 				
 	a.position = game_board.map_to_local(coords)
-	a.Instantiate(character, coords, player_one)
+	a.Instantiate(character, coords, life, player_one)
 	a.death.connect(KillCharacter)
+	turn_changed.connect(a.TurnChanged)
 	all_entitys.get_or_add(coords, a)
 	return a
 		
@@ -119,28 +123,50 @@ func WinCondition():
 	
 	for i in all_entitys:
 		if all_entitys[i].is_player_one:
-			one_entitys.get_or_add(i, all_entitys[i])
+			if !all_entitys[i].is_dead:
+				one_entitys.get_or_add(i, all_entitys[i])
 		else:
-			two_entitys.get_or_add(i, all_entitys[i])
+			if !all_entitys[i].is_dead:
+				two_entitys.get_or_add(i, all_entitys[i])
 			
-	if two_entitys.size() == 1:
-		if one_captured_pieces.size() >= two_entitys.size():
-			one_win = true
-	elif two_entitys.size() >= 1:
-		if one_captured_pieces.size() >= two_entitys.size()-1:
-			one_win = true
-	elif one_entitys.size() == 1:
-		if two_captured_pieces.size() >= one_entitys.size():
-			two_win = true
-	elif one_entitys.size() >= 1:
-		if two_captured_pieces.size() >= one_entitys.size()-1:
-			two_win = true
-		
-		
-	if one_captured_pieces.size() >= two_entitys.size()-1 && two_entitys.size() != 1:
-		one_win = true
-	elif two_captured_pieces.size() >= one_entitys.size()-1 && one_entitys.size() != 1:
+	#No more controlled pieces
+	if one_entitys.size() <= 0:
 		two_win = true
+	elif two_entitys.size() <= 0:
+		one_win = true
+	
+	if one_starting_number_of_pieces == 1:
+		if one_entitys.size() <= 0:
+			two_win = true
+	elif one_starting_number_of_pieces > 1:
+		if one_entitys.size() <= 1:
+			two_win = true
+	elif two_starting_number_of_pieces == 1:
+		if two_entitys.size() <= 0:
+			one_win = true
+	elif two_starting_number_of_pieces > 1:
+		if two_entitys.size() <= 1:
+			one_win = true
+			
+			
+	#if two_entitys.size() == 1:
+		#if one_captured_pieces.size() >= two_entitys.size():
+			#one_win = true
+	#elif two_entitys.size() >= 1:
+		#if one_captured_pieces.size() >= two_entitys.size()-1:
+			#one_win = true
+	#elif one_entitys.size() == 1:
+		#if two_captured_pieces.size() >= one_entitys.size():
+			#two_win = true
+	#elif one_entitys.size() >= 1:
+		#if two_captured_pieces.size() >= one_entitys.size()-1:
+			#two_win = true
+		#
+		#
+	#if one_captured_pieces.size() >= two_entitys.size()-1 && two_entitys.size() != 1:
+		#one_win = true
+	#elif two_captured_pieces.size() >= one_entitys.size()-1 && one_entitys.size() != 1:
+		#two_win = true
 			
 	#var all_one_dead: bool = true
 	#for j in one_entitys:
@@ -175,6 +201,8 @@ func ChangeTurn():
 	has_piece_actioned = false
 	has_piece_moved = false
 	
+	CancelSpecialAction()
+	
 	is_player_one_turn = !is_player_one_turn
 	game_state = game_states.selecting_character
 	
@@ -183,6 +211,8 @@ func ChangeTurn():
 	
 	
 	CheckGameState()
+	
+	turn_changed.emit(is_player_one_turn)
 	
 
 func _process(_delta: float) -> void:
@@ -215,7 +245,7 @@ func GameInput(target_coords: Vector2i):
 				#current_target_entity.attack_cell_distances = current_target_entity.entity_data.CellDistanceFromCoords(current_target_entity.current_coords, terrain_tile_map_layer, empty_array)
 				
 				#distance of all cells
-				var cell_distances = current_target_entity.data.CellDistanceFromCoords(current_target_entity.current_coords, game_board, occupied_cells, current_target_entity.data.direction_types.Normal)
+				var cell_distances = current_target_entity.data.CellDistanceFromCoords(current_target_entity.current_coords, game_board, occupied_cells, current_target_entity.data.direction_types.Normal, false, true)
 				var move_distances = current_target_entity.data.MoveDistanceFromCoords(current_target_entity.current_coords, game_board, occupied_cells, current_target_entity.data.movement_type)
 				var attack_distances = current_target_entity.data.AttackDistanceFromCoords(current_target_entity.current_coords, game_board, occupied_cells, current_target_entity.data.attack_type)
 				
@@ -242,10 +272,10 @@ func GameInput(target_coords: Vector2i):
 				
 				#highlight Movement Options
 				if !has_piece_moved:
-					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.move_distances, 1, highlight_data.HighlightColor.green)
+					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.highlight_move_distances, 1, highlight_data.HighlightColor.green)
 				#highlight Attack Options
 				if !has_piece_actioned:
-					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.attack_distances, 2, highlight_data.HighlightColor.red)
+					highlight_tilemap.HighLightAllCoordsWithinRange(current_target_entity.current_coords, current_target_entity.highlight_attack_distances, 2, highlight_data.HighlightColor.red)
 				
 				
 		elif game_state == game_states.choosing_actions:
@@ -262,13 +292,13 @@ func GameInput(target_coords: Vector2i):
 				if has_piece_actioned == false:
 					action_results = AttemptAttackEntityAtCoords(current_target_entity, target_coords)
 				
-			#if using an action on the character using the action
-			if action_results == "FAILURE":
-				if current_target_entity.current_coords == target_coords:
-					game_state = game_states.selecting_character
-					action_results = "SUCCESS"
-					print_debug("current_target_coords: "+str(current_target_entity.current_coords))
-					
+			##if using an action on the character using the action
+			#if action_results == "FAILURE":
+				#if current_target_entity.current_coords == target_coords:
+					#game_state = game_states.selecting_character
+					#action_results = "SUCCESS"
+					#print_debug("current_target_coords: "+str(current_target_entity.current_coords))
+					#
 			if action_results == "SUCCESS":
 				game_state = game_states.selecting_character
 				highlight_tilemap.StopHighLightWithID(1)
@@ -293,15 +323,24 @@ func AttemptMoveEntityToCoords(entity: Node2D, target_coords: Vector2i) -> Strin
 		#return "FAILURE"
 	#if target_coords has an entity
 	
+	if entity.is_movement_frozen:
+		return "FAILURE"
 	
-	if all_entitys.has(target_coords):
+	if occupied_cells.has(target_coords):
 		return "FAILURE"
 		
 	if !entity.move_distances.has(target_coords):
 		return "FAILURE"
+		
+	#if entity.current_coords == target_coords:
+		#return "FAILURE"
 	#get path
 	#var cells_to_avoid: Array[Vector2i] = all_entitys.keys()
 	#var cell_distances_movement = entity.entity_data.CellDistanceFromCoords(entity.current_coords, terrain_tile_map_layer, cells_to_avoid)
+	
+	var move_distances = entity.move_distances
+	move_distances.get_or_add(entity.current_coords, 0)
+	
 	var path = entity.data.PathfindToCoords(entity.current_coords, target_coords, entity.move_distances)
 	#target_coords too far away
 	if path.size() > entity.data.move:
@@ -317,6 +356,7 @@ func AttemptMoveEntityToCoords(entity: Node2D, target_coords: Vector2i) -> Strin
 func MoveEntityToCoords(entity: Node2D, path: Array[Vector2i]):
 	
 	has_piece_moved = true
+	entity.moved_this_turn = true
 	
 	#var path = entity.entity_data.PathfindToCoords(entity.current_coords, target_coords, entity.cell_distances)
 	#print_debug("cell_distances: "+str(entity.cell_distances))
@@ -388,16 +428,27 @@ func AttackEntityAtCoords(entity: Node2D, target_coords: Vector2i):
 	
 	var entity_to_attack = all_entitys[target_coords]
 	
-	entity_to_attack.Damage(entity.data.attack, entity.data.damage_type)
+	var attack_damage: int = entity.data.attack
+	
+	for i in entity.data.abilitys:
+		if i is DealExtraDamage:
+			if i.Condition(self, entity):
+				attack_damage += i.damage
+	
+	entity_to_attack.Damage(attack_damage, entity.data.damage_type)
 	
 	pass
 	
-func PerformSpecialAction(entity: Vector2i, action: SpecialAction):
+func PerformSpecialAction(entity: Vector2i, action: SpecialAction, card: Control):
 	if has_piece_actioned:
 		return
-	action.Action(self, all_entitys[entity])
+	action.Action(self, all_entitys[entity], card)
 	performing_special_action = action
 	entity_performing_special_action = all_entitys[entity]
+	
+func CancelSpecialAction():
+	if game_state == game_states.choosing_special_action_coords:
+		special_action_coords.emit(Vector2i(-1, -1))
 	
 		
 func AreCoordsValidEntityCoords(target_coords: Vector2i) -> String:
@@ -440,17 +491,67 @@ func AttemptSelectEntityAtCoords(target_coords: Vector2i) -> String:
 					return "SUCCESS"
 	return "FAILURE"
 	
+func FreeCharacter(coords: Vector2i, node: Node2D):
+	hand_manager.FreeCard(node, node.is_player_one)
+	
+	all_entitys.erase(coords)
+	#all_entitys.get_or_add(Vector2i(-1, -1), node)
+	
+	node.queue_free()
+	
 func KillCharacter(coords: Vector2i, node: Node2D):
 	node.is_dead = true
 	
-	all_entitys.erase(coords)
-	all_entitys.get_or_add(Vector2i(-1, -1), node)
 	
-	node.visible = false
-	node.position = game_board.map_to_local(Vector2i(-1, -1))
+	#hand_manager.FreeCard(node.data, node.is_player_one)
+	hand_manager.SetDeadCard(node, node.is_player_one)
 	
 	if node.is_player_one:
-		two_captured_pieces.get_or_add(coords, node)
+		one_dead_pieces.append(node.data)
 	else:
-		one_captured_pieces.get_or_add(coords, node)
-	hand_manager.AddCapturedCharacter(node.is_player_one, node.data)
+		two_dead_pieces.append(node.data)
+		
+		
+	
+	all_entitys.erase(coords)
+	#all_entitys.get_or_add(Vector2i(-1, -1), node)
+	
+	node.queue_free()
+	
+	#node.visible = false
+	#node.position = game_board.map_to_local(Vector2i(-1, -1))
+	
+	
+	
+func AnimateCharacter(coords: Vector2i, card: Control, life: int, is_player_one: bool):
+	#print_debug("test!")
+	##var node = hand_manager.InstantiateCard(data, coords, life, is_player_one, starting_is_player_one)
+	#var node = InstantiateCharacter(data, coords, life, is_player_one)
+	#
+	##all_entitys.get_or_add(coords, node)
+	#
+	#if node.starting_is_player_one:
+		#one_dead_pieces.erase(data)
+	#else:
+		#two_dead_pieces.erase(data)
+	#hand_manager.RemoveDeadCard(data, is_player_one)
+	#
+	#if is_player_one:
+		#for i in hand_manager.one_hand_node.get_children():
+			#if i.data == data:
+				#if i.character_node == all_entitys[coords]:
+					#i.character_node = node
+	#else:
+		#for i in hand_manager.two_hand_node.get_children():
+			#if i.data == data:
+				#if i.character_node == all_entitys[coords]:
+					#i.character_node = node
+					
+	hand_manager.RemoveDeadCard(card, coords, life, is_player_one)
+	if card.starting_is_player_one:
+		one_dead_pieces.erase(card.data)
+	else:
+		two_dead_pieces.erase(card.data)
+				
+
+	

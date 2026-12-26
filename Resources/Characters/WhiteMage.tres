@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_4dopo"]
 [ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="2_p5wha"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="3_dsml5"]
+[ext_resource type="Resource" uid="uid://846jpq38icaa" path="res://Resources/SpecialActions/convert.tres" id="4_dsml5"]
 [ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="4_p5wha"]
+[ext_resource type="Resource" uid="uid://csy4swduca00g" path="res://Resources/SpecialActions/heal.tres" id="5_dtnry"]
+[ext_resource type="Resource" uid="uid://kdbjs5aup4v" path="res://Resources/SpecialActions/conjure_containment.tres" id="6_ayf81"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dsml5"]
 atlas = ExtResource("4_p5wha")
@@ -16,4 +19,5 @@ sprite = SubResource("AtlasTexture_dsml5")
 damage_type = 4
 attack = 1
 move = 2
+special_actions = Array[ExtResource("3_dsml5")]([ExtResource("4_dsml5"), ExtResource("5_dtnry"), ExtResource("6_ayf81")])
 metadata/_custom_type_script = "uid://27ptawmf3pgk"

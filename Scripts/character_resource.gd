@@ -82,7 +82,7 @@ func DistancesWithDirections(current_coords:Vector2i, game_tile_map_layer: TileM
 	
 	return all_cells
 
-func CellDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types) -> Dictionary[Vector2i, int]:
+func CellDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types,  ignore_walls: bool, ignore_characters: bool) -> Dictionary[Vector2i, int]:
 	#IT FreaCKING WORKS!! Also it is Dijkstra's algorithm
 	
 	
@@ -96,14 +96,17 @@ func CellDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMa
 	for i in game_tile_map_layer.get_used_cells():
 		
 		#wtf did I have this here??
-		##check if the cell is occupied
-		#if occupied_cells.has(i):
-			#continue
+		#check if the cell is occupied
+		if !ignore_characters:
+			if occupied_cells.has(i):
+				if i != current_coords:
+					continue
 		
 			
 		#Check if it is a wall
-		if game_tile_map_layer.get_cell_tile_data(i).get_custom_data("Wall"):
-			continue
+		if !ignore_walls:
+			if game_tile_map_layer.get_cell_tile_data(i).get_custom_data("Wall"):
+				continue
 		
 		if i == current_coords:
 			unvisited_cells.get_or_add(i, 0)
@@ -149,72 +152,255 @@ func CellDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMa
 	return all_cells
 
 func MoveDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types) -> Dictionary[Vector2i, int]:
+	#var dir = enum_to_direction[directions]
+		#
+	#var reachable_cells: Dictionary[Vector2i, int] = {}
+	#var used_cells = game_tile_map_layer.get_used_cells()
+	#
+	#for d in dir:
+		#
+		#for i in 8:#8 is the size of the game board(I will not change the size so it should be fine)
+			#var cell = current_coords+d*i
+			#
+			##check if the tile is on the board
+			#if !used_cells.has(cell):
+				#break
+				#
+			##check if the cell is occupied except by the character being moved
+			#if occupied_cells.has(cell):
+				#if cell == current_coords:
+					#continue
+				#break
+			#
+			##Check if it is a wall
+			#if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
+				#break
+				#
+			##check if it is greater than move
+			#if i > move:
+				#break
+				#
+			#
+				#
+			#reachable_cells.get_or_add(cell, i)
+		#
+	#return reachable_cells
+	
+	#IT FreaCKING WORKS!! Also it is Dijkstra's algorithm
+	
+	
 	var dir = enum_to_direction[directions]
 		
-	var reachable_cells: Dictionary[Vector2i, int] = {}
-	var used_cells = game_tile_map_layer.get_used_cells()
+	#step 1 & 2
+	var unvisited_cells: Dictionary[Vector2i, int] = {}
+	var all_cells: Dictionary[Vector2i, int] = {}
 	
-	for d in dir:
+	
+	for i in game_tile_map_layer.get_used_cells():
 		
-		for i in 8:#8 is the size of the game board(I will not change the size so it should be fine)
-			var cell = current_coords+d*i
-			
-			#check if the tile is on the board
-			if !used_cells.has(cell):
-				break
-				
-			#check if the cell is occupied except by the character being moved
-			if occupied_cells.has(cell):
-				if cell != current_coords:
-					break
-			
-			#Check if it is a wall
-			if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
-				break
-				
-			#check if it is greater than move
-			if i > move:
-				break
-				
-			
-				
-			reachable_cells.get_or_add(cell, i)
+		#wtf did I have this here??(I guess it's needed xd)
+		#check if the cell is occupied
+		if occupied_cells.has(i):
+			if i != current_coords:
+				continue
 		
-	return reachable_cells
+			
+		#Check if it is a wall
+		if game_tile_map_layer.get_cell_tile_data(i).get_custom_data("Wall"):
+			continue
+			
+		
+		if i == current_coords:
+			unvisited_cells.get_or_add(i, 0)
+			continue
+		unvisited_cells.get_or_add(i, 999)
+	#print_debug(unvisited_cells)
+	all_cells.assign(unvisited_cells)
+		
+	#step 3
+	var current_cell = current_coords
+	
+	while !unvisited_cells.is_empty():#while
+		#this is so stupid, but I can't think of any other way to randomly select a value of unvisited_cells
+		for i in unvisited_cells:
+			current_cell = i
+			break
+
+		for i in unvisited_cells:
+			if unvisited_cells[i] < unvisited_cells[current_cell]:
+				current_cell = i
+			
+	#step 4
+		
+		for i in dir:
+			if unvisited_cells.has(current_cell+i):
+				var new_distance = all_cells[current_cell] + 1
+				if new_distance < unvisited_cells[current_cell+i]:
+					unvisited_cells[current_cell+i] = new_distance
+					all_cells[current_cell+i] = new_distance
+	
+	#step 5
+		unvisited_cells.erase(current_cell)
+		#if all_cells[current_cell] != 999:
+			#print_debug(current_cell)
+			#game_tile_map_layer.set_cell(current_cell, 0, Vector2i(all_cells[current_cell]+2, 1))
+
+		
+	#for i in all_cells:
+		##print_debug(all_cells)
+		#game_tile_map_layer.set_cell(i, 0, Vector2i(all_cells[i]*3+2, 1))
+		
+	#get only cells within reach
+	var cells_in_move: Dictionary[Vector2i, int]
+	for i in all_cells:
+		if all_cells[i] <= move:
+			cells_in_move.get_or_add(i, all_cells[i])
+	
+	#print_debug(all_cells)
+	return cells_in_move
 
 func AttackDistanceFromCoords(current_coords:Vector2i, game_tile_map_layer: TileMapLayer, occupied_cells: Dictionary[Vector2i, Node2D], directions: direction_types) -> Dictionary[Vector2i, int]:
+	#var dir = enum_to_direction[directions]
+		#
+	#var reachable_cells: Dictionary[Vector2i, int] = {}
+	#var used_cells = game_tile_map_layer.get_used_cells()
+	#
+	#for d in dir:
+		#
+		#for i in 8:#8 is the size of the game board(I will not change the size so it should be fine)
+			#var cell = current_coords+d*i
+			#
+			##check if the tile is on the board
+			#if !used_cells.has(cell):
+				#break
+				#
+			#
+			#
+			##Check if it is a wall
+			#if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
+				#break
+				#
+			##check if it is greater than reach
+			#if i > reach:
+				#break
+				#
+				#
+			##check if the cell is occupied except by the character being moved
+			#if occupied_cells.has(cell):
+				#if cell != current_coords:
+					#reachable_cells.get_or_add(cell, i)
+		#
+	#print_debug(reachable_cells)
+	#return reachable_cells
+	
+	#var dir = enum_to_direction[directions]
+		#
+	#var reachable_cells: Dictionary[Vector2i, int] = {}
+	#var used_cells = game_tile_map_layer.get_used_cells()
+	#
+	#for d in dir:
+		#
+		#for i in 8:#8 is the size of the game board(I will not change the size so it should be fine)
+			#var cell = current_coords+d*i
+			#
+			##check if the tile is on the board
+			#if !used_cells.has(cell):
+				#break
+				#
+			##check if the cell is occupied except by the character being moved
+			#if occupied_cells.has(cell):
+				#if cell == current_coords:
+					#continue
+				#break
+			#
+			##Check if it is a wall
+			#if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
+				#break
+				#
+			##check if it is greater than move
+			#if i > move:
+				#break
+				#
+			#
+				#
+			#reachable_cells.get_or_add(cell, i)
+		#
+	#return reachable_cells
+	
+	#IT FreaCKING WORKS!! Also it is Dijkstra's algorithm
+	
+	
 	var dir = enum_to_direction[directions]
 		
-	var reachable_cells: Dictionary[Vector2i, int] = {}
-	var used_cells = game_tile_map_layer.get_used_cells()
+	#step 1 & 2
+	var unvisited_cells: Dictionary[Vector2i, int] = {}
+	var all_cells: Dictionary[Vector2i, int] = {}
 	
-	for d in dir:
+	
+	for i in game_tile_map_layer.get_used_cells():
 		
-		for i in 8:#8 is the size of the game board(I will not change the size so it should be fine)
-			var cell = current_coords+d*i
-			
-			#check if the tile is on the board
-			if !used_cells.has(cell):
-				break
-				
-			
-			
-			#Check if it is a wall
-			if game_tile_map_layer.get_cell_tile_data(cell).get_custom_data("Wall"):
-				break
-				
-			#check if it is greater than reach
-			if i > reach:
-				break
-				
-				
-			#check if the cell is occupied except by the character being moved
-			if occupied_cells.has(cell):
-				if cell != current_coords:
-					reachable_cells.get_or_add(cell, i)
+		##wtf did I have this here??(I guess it's needed xd)
+		##check if the cell is occupied
+		#if occupied_cells.has(i):
+			#if i != current_coords:
+				#continue
 		
-	print_debug(reachable_cells)
-	return reachable_cells
+			
+		#Check if it is a wall
+		if game_tile_map_layer.get_cell_tile_data(i).get_custom_data("Wall"):
+			continue
+			
+		
+		if i == current_coords:
+			unvisited_cells.get_or_add(i, 0)
+			continue
+		unvisited_cells.get_or_add(i, 999)
+	#print_debug(unvisited_cells)
+	all_cells.assign(unvisited_cells)
+		
+	#step 3
+	var current_cell = current_coords
+	
+	while !unvisited_cells.is_empty():#while
+		#this is so stupid, but I can't think of any other way to randomly select a value of unvisited_cells
+		for i in unvisited_cells:
+			current_cell = i
+			break
+
+		for i in unvisited_cells:
+			if unvisited_cells[i] < unvisited_cells[current_cell]:
+				current_cell = i
+			
+	#step 4
+		
+		for i in dir:
+			if unvisited_cells.has(current_cell+i):
+				var new_distance = all_cells[current_cell] + 1
+				if new_distance < unvisited_cells[current_cell+i]:
+					unvisited_cells[current_cell+i] = new_distance
+					all_cells[current_cell+i] = new_distance
+	
+	#step 5
+		unvisited_cells.erase(current_cell)
+		#if all_cells[current_cell] != 999:
+			#print_debug(current_cell)
+			#game_tile_map_layer.set_cell(current_cell, 0, Vector2i(all_cells[current_cell]+2, 1))
+
+		
+	#for i in all_cells:
+		##print_debug(all_cells)
+		#game_tile_map_layer.set_cell(i, 0, Vector2i(all_cells[i]*3+2, 1))
+		
+	#get only cells within reach
+	var cells_in_reach: Dictionary[Vector2i, int]
+	for i in all_cells:
+		if all_cells[i] <= reach:
+			if occupied_cells.has(i):
+				if i != current_cell:
+					cells_in_reach.get_or_add(i, all_cells[i])
+	
+	#print_debug(all_cells)
+	return cells_in_reach
 
 
 func PathfindToCoords(current_coords:Vector2i, target_coords: Vector2i, cell_distances: Dictionary[Vector2i, int]) -> Array[Vector2i]:
@@ -225,6 +411,7 @@ func PathfindToCoords(current_coords:Vector2i, target_coords: Vector2i, cell_dis
 	#Problem(Finds the path from target back to current_coords, but I move entity from current_coords to target, so the final result is the same but the path is wrongish)
 	var temp_target_coords = target_coords
 	var movement_directions = enum_to_direction[movement_type]
+	
 	
 	
 	for j in cell_distances[target_coords]:#for the distance from target_coords

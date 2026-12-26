@@ -37,6 +37,7 @@ zoom = Vector2(2, 2)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=499053920]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1050779530]
+visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -70,22 +71,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Control" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1704969794 node_paths=PackedStringArray("one_hand_node", "two_hand_node", "captured_hand_one", "captured_hand_two")]
+[node name="Control" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1704969794 node_paths=PackedStringArray("one_hand_node", "two_hand_node")]
 layout_mode = 2
 script = ExtResource("7_5wyu1")
 card_scene = ExtResource("6_i3aeo")
 one_hand_node = NodePath("Hand")
 two_hand_node = NodePath("Hand2")
-captured_hand_one = NodePath("HBoxContainer3")
-captured_hand_two = NodePath("HBoxContainer2")
 
 [node name="Hand2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1626578113]
 custom_minimum_size = Vector2(0, 160)
-layout_mode = 2
-alignment = 1
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=2016176205]
-custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 alignment = 1
 
@@ -93,7 +87,14 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Button2" type="Button" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=718211262]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Cancel Special Action"
+
 [node name="Button" type="Button" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=896398048]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 size_flags_vertical = 4
 text = "Pass turn"
@@ -101,15 +102,11 @@ text = "Pass turn"
 [node name="Label" type="Label" parent="CanvasLayer/MarginContainer/Control/HBoxContainer" unique_id=1886483492]
 layout_mode = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=586736754]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-alignment = 1
-
 [node name="Hand" type="HBoxContainer" parent="CanvasLayer/MarginContainer/Control" unique_id=1291371704]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 alignment = 1
 
 [connection signal="win_signal" from="GameManager" to="GameManager" method="_on_win_signal"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/Control/HBoxContainer/Button2" to="GameManager" method="CancelSpecialAction"]
 [connection signal="pressed" from="CanvasLayer/MarginContainer/Control/HBoxContainer/Button" to="GameManager" method="ChangeTurn"]

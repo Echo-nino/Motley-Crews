@@ -7,6 +7,23 @@ enum game_states{
 	game
 }
 
+var one_place_area_boundaries: Array[Vector2i] = [Vector2i(0, -1), Vector2i(7, 0)]
+var two_place_area_boundaries: Array[Vector2i] = [Vector2i(0, -7), Vector2i(7, -6)]
+var one_place_area: Array[Vector2i]:
+	get:
+		for x in one_place_area_boundaries[1].x - one_place_area_boundaries[0].x+1:
+			for y in one_place_area_boundaries[1].y - one_place_area_boundaries[0].y+1:
+				#print_debug(Vector2i(one_place_area_boundaries[0].x+x, one_place_area_boundaries[1].y-y))
+				one_place_area.append(Vector2i(one_place_area_boundaries[0].x+x, one_place_area_boundaries[1].y-y))
+		return one_place_area
+var two_place_area: Array[Vector2i]:
+	get:
+		for x in two_place_area_boundaries[1].x - two_place_area_boundaries[0].x+1:
+			for y in two_place_area_boundaries[1].y - two_place_area_boundaries[0].y+1:
+				#print_debug(Vector2i(two_place_area_boundaries[0].x+x, two_place_area_boundaries[1].y-y))
+				two_place_area.append(Vector2i(two_place_area_boundaries[0].x+x, two_place_area_boundaries[1].y-y))
+		return two_place_area
+
 var current_game_state: game_states = game_states.card_selection
 
 var game_scene: PackedScene = preload("res://Scenes/test.tscn")

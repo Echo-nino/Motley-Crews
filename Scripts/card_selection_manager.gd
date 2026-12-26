@@ -52,14 +52,15 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Primary Input"):
 		if mouse_over_card != null && !player_one_selected_cards.has(mouse_over_card.data):
 			SelectCard(mouse_over_card.data, true)
-		elif mouse_over_selected_card != null:
-			DeselectCard(mouse_over_selected_card.data)
+		elif mouse_over_selected_card != null && player_one_selected_cards.values().has(mouse_over_selected_card):
+			DeselectCard(mouse_over_selected_card.data, true)
+		print_debug(player_one_selected_cards.has(mouse_over_selected_card))
 			
 	if event.is_action_pressed("Secondary Input"):
 		if mouse_over_card != null && !player_two_selected_cards.has(mouse_over_card.data):
 			SelectCard(mouse_over_card.data, false)
-		elif mouse_over_selected_card != null:
-			DeselectCard(mouse_over_selected_card.data)
+		elif mouse_over_selected_card != null && player_two_selected_cards.values().has(mouse_over_selected_card):
+			DeselectCard(mouse_over_selected_card.data, false)
 	
 			
 func SelectCard(card: Character, ones: bool):
@@ -78,14 +79,16 @@ func SelectCard(card: Character, ones: bool):
 	a.mouse_entered.connect(_on_mouse_entered_selected_card.bind(a))
 	a.mouse_exited.connect(_on_mouse_exited_selected_card.bind(a))
 	
-func DeselectCard(card: Character):
-	if player_one_selected_cards.has(card):
-		player_one_selected_cards[card].queue_free()
-		player_one_selected_cards.erase(card)
+func DeselectCard(data: Character, is_player_one: bool):
+	if is_player_one:
+		var card_to_deselect = player_one_selected_cards[data]
+		player_one_selected_cards.erase(data)
+		card_to_deselect.queue_free()
 		
-	elif player_two_selected_cards.has(card):
-		player_two_selected_cards[card].queue_free()
-		player_two_selected_cards.erase(card)
+	else:
+		var card_to_deselect = player_two_selected_cards[data]
+		player_two_selected_cards.erase(data)
+		card_to_deselect.queue_free()
 	
 
 	

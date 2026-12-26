@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="convert" format=3 uid="uid://846jpq38icaa"]
+
+[ext_resource type="Script" uid="uid://dgrf434phynq6" path="res://Scripts/SpecialActions/convert.gd" id="1_lqejb"]
+
+[resource]
+script = ExtResource("1_lqejb")
+name = "Convert"
+description = "Get Adopted!"
+metadata/_custom_type_script = "uid://dgrf434phynq6"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://mpj7nurwwrye" path="res://Scripts/Abilitys/ability.gd" id="1_m5vkt"]
 [ext_resource type="Resource" uid="uid://ddofv4nxwo22s" path="res://Resources/Abilitys/traversal.tres" id="2_2kgkj"]
+[ext_resource type="Resource" uid="uid://clsxx17yabxsu" path="res://Resources/Abilitys/careful_aim.tres" id="3_81pc4"]
 [ext_resource type="Script" uid="uid://27ptawmf3pgk" path="res://Scripts/character_resource.gd" id="3_kain8"]
 [ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="4_1ouki"]
 [ext_resource type="Texture2D" uid="uid://ds34y1e8sk43l" path="res://Sprites/ChessPieces.png" id="5_2kgkj"]
@@ -22,6 +23,6 @@ move = 2
 reach = 3
 movement_type = 2
 attack_type = 2
-abilitys = Array[ExtResource("1_m5vkt")]([ExtResource("2_2kgkj")])
+abilitys = Array[ExtResource("1_m5vkt")]([ExtResource("2_2kgkj"), ExtResource("3_81pc4")])
 special_actions = Array[ExtResource("4_1ouki")]([ExtResource("5_m5vkt")])
 metadata/_custom_type_script = "uid://27ptawmf3pgk"

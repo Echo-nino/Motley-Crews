@@ -27,13 +27,15 @@ var current_state: states = states.selecting_card
 @export var highlight_manager: TileMapLayer
 @export var board: TileMapLayer
 
-@export var one_place_area: Array[Vector2i]
-var one_place_area_boundaries: Array[Vector2i] = [Vector2i(0, -1), Vector2i(7, 0)]
+var one_place_area: Array[Vector2i]:
+	get:
+		return GameGlobal.one_place_area
+var one_place_area_boundaries: Array[Vector2i] = GameGlobal.one_place_area_boundaries
+var two_place_area: Array[Vector2i]:
+	get:
+		return GameGlobal.two_place_area
+var two_place_area_boundaries: Array[Vector2i] = GameGlobal.two_place_area_boundaries
 
-@export var two_place_area: Array[Vector2i]
-var two_place_area_boundaries: Array[Vector2i] = [Vector2i(0, -7), Vector2i(7, -6)]
-
-var selected_character_coords: Dictionary[Character, Vector2i]
 var player_one_selected_character_coords: Dictionary[Character, Vector2i]
 var player_two_selected_character_coords: Dictionary[Character, Vector2i]
 
@@ -41,15 +43,6 @@ var player_two_selected_character_coords: Dictionary[Character, Vector2i]
 var character_node_scene: PackedScene = preload("res://Scenes/character_node_display.tscn")
 
 func _ready() -> void:
-	for x in one_place_area_boundaries[1].x - one_place_area_boundaries[0].x+1:
-		for y in one_place_area_boundaries[1].y - one_place_area_boundaries[0].y+1:
-			print_debug(Vector2i(one_place_area_boundaries[0].x+x, one_place_area_boundaries[1].y-y))
-			one_place_area.append(Vector2i(one_place_area_boundaries[0].x+x, one_place_area_boundaries[1].y-y))
-	for x in two_place_area_boundaries[1].x - two_place_area_boundaries[0].x+1:
-		for y in two_place_area_boundaries[1].y - two_place_area_boundaries[0].y+1:
-			print_debug(Vector2i(two_place_area_boundaries[0].x+x, two_place_area_boundaries[1].y-y))
-			two_place_area.append(Vector2i(two_place_area_boundaries[0].x+x, two_place_area_boundaries[1].y-y))
-			
 	InstantiateCards(GameGlobal.player_one_cards, GameGlobal.player_two_cards)
 	
 func _process(delta: float) -> void:
@@ -61,8 +54,12 @@ func _process(delta: float) -> void:
 		var mouse_tile_coords = highlight_manager.local_to_map(get_local_mouse_position())
 		if board.get_used_cells().has(mouse_tile_coords):
 			
-			if !selected_character_coords.values().has(mouse_tile_coords):
-				if one_unplaced_cards.has(displayed_card) && one_place_area.has(mouse_tile_coords) || two_unplaced_cards.has(displayed_card) && two_place_area.has(mouse_tile_coords):
+			if !player_one_selected_character_coords.values().has(mouse_tile_coords) && !player_two_selected_character_coords.values().has(mouse_tile_coords):
+				if one_unplaced_cards.has(displayed_card) && one_place_area.has(mouse_tile_coords):
+					HighlightTile(mouse_tile_coords, highlight_data.HighlightColor.green)
+					if Input.is_action_just_pressed("Primary Input"):
+						SelectCoords(displayed_card, mouse_tile_coords)
+				elif  two_unplaced_cards.has(displayed_card) && two_place_area.has(mouse_tile_coords):
 					HighlightTile(mouse_tile_coords, highlight_data.HighlightColor.green)
 					if Input.is_action_just_pressed("Primary Input"):
 						SelectCoords(displayed_card, mouse_tile_coords)
@@ -86,7 +83,6 @@ func SelectCoords(card: Control, coords: Vector2i):
 	
 	current_state = states.selecting_card
 	
-	selected_character_coords.get_or_add(card.data, coords)
 	if one_unplaced_cards.has(card):
 		player_one_selected_character_coords.get_or_add(card.data, coords)
 	elif two_unplaced_cards.has(card):
@@ -124,7 +120,7 @@ func InstantiateCards(one_cards: Dictionary[Character, Vector2i], two_cards: Dic
 		all_cards.append(card)
 		unplaced_cards.append(card)
 		one_unplaced_cards.append(card)
-		card.SetData(null, i, i.life)
+		card.SetData(null, i, i.life, true)
 		
 		card.mouse_entered.connect(mouse_entered_card.bind(card))
 		card.mouse_exited.connect(mouse_exited_card.bind(card))
@@ -135,7 +131,7 @@ func InstantiateCards(one_cards: Dictionary[Character, Vector2i], two_cards: Dic
 		all_cards.append(card)
 		unplaced_cards.append(card)
 		two_unplaced_cards.append(card)
-		card.SetData(null, i, i.life)
+		card.SetData(null, i, i.life, false)
 		
 		card.mouse_entered.connect(mouse_entered_card.bind(card))
 		card.mouse_exited.connect(mouse_exited_card.bind(card))
@@ -153,7 +149,7 @@ func DisplayCard(card: Control):
 	
 	card.modulate.a = 0
 	
-	display_card.SetData(null, card.data, card.data.life)
+	display_card.SetData(null, card.data, card.data.life, true)
 	display_card.position = card.global_position + Vector2(0, -16)
 	display_card.visible = true
 	

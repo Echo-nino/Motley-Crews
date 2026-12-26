@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ExtraDamage" format=3 uid="uid://mhimi0yoh8ko"]
 
-[ext_resource type="Script" uid="uid://cy530aehidt4e" path="res://Scripts/Abilitys/extra_damage.gd" id="1_6udab"]
+[ext_resource type="Script" uid="uid://cy530aehidt4e" path="res://Scripts/Abilitys/take_extra_damage.gd" id="1_6udab"]
 
 [resource]
 script = ExtResource("1_6udab")

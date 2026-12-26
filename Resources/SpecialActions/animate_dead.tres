@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://d3535t8ptoaj1"]
+[gd_resource type="Resource" script_class="AnimateDead" format=3 uid="uid://d3535t8ptoaj1"]
 
-[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_7hr60"]
+[ext_resource type="Script" uid="uid://b883ba7fl7fw0" path="res://Scripts/SpecialActions/animate_dead.gd" id="1_7hr60"]
 
 [resource]
 script = ExtResource("1_7hr60")
 name = "Animate Dead"
-description = "The Black Mage takes 1 damage. Resurrect one of your dead figures and put it on an unoccupied space in your start zone. It has 2 life."
-metadata/_custom_type_script = "uid://qfrsktoo33f8"
+description = "RISE AGAIN!"
+metadata/_custom_type_script = "uid://b883ba7fl7fw0"

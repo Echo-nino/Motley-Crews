@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CarefulAim" format=3 uid="uid://clsxx17yabxsu"]
+
+[ext_resource type="Script" uid="uid://bmxea732oe43k" path="res://Scripts/Abilitys/careful_aim.gd" id="1_8j7yf"]
+
+[resource]
+script = ExtResource("1_8j7yf")
+damage = 1
+name = "Careful Aim"
+description = "Hold It Steady Now!"
+metadata/_custom_type_script = "uid://bmxea732oe43k"

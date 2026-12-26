@@ -3,36 +3,45 @@
 [ext_resource type="Script" uid="uid://bdvf1jcox6irr" path="res://Scripts/display_card.gd" id="1_ock78"]
 [ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="2_543a5"]
 
-[node name="DisplayCard" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_name", "life", "display_move", "display_attack", "display_reach", "special_action_header", "special_action_button", "ability_header", "ability_label")]
+[node name="DisplayCard" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_name", "life", "display_move", "display_attack", "display_reach", "special_action_header", "special_action_margin_container", "special_action_button", "ability_header", "ability_margin_container", "ability_label")]
 custom_minimum_size = Vector2(256, 384)
 offset_right = 120.0
 offset_bottom = 160.0
 script = ExtResource("1_ock78")
-art = NodePath("VBoxContainer2/Top/Portrait Background/Portrait")
-display_name = NodePath("VBoxContainer2/Top/Name")
-life = NodePath("VBoxContainer2/Top/Life")
-display_move = NodePath("VBoxContainer2/Middle/Move")
-display_attack = NodePath("VBoxContainer2/Middle/Attack")
-display_reach = NodePath("VBoxContainer2/Middle/Reach")
-special_action_header = NodePath("VBoxContainer2/Bottom2/SpecialActionHeader")
-special_action_button = NodePath("VBoxContainer2/Bottom2/MarginContainer/VBoxContainer/SpecialActionButton")
-ability_header = NodePath("VBoxContainer2/Bottom2/AbilityHeader")
-ability_label = NodePath("VBoxContainer2/Bottom2/MarginContainer2/VBoxContainer/AbilityButton")
+art = NodePath("MarginContainer/VBoxContainer2/Top/Portrait Background/Portrait")
+display_name = NodePath("MarginContainer/VBoxContainer2/Top/Name")
+life = NodePath("MarginContainer/VBoxContainer2/Top/Life")
+display_move = NodePath("MarginContainer/VBoxContainer2/Middle/Move")
+display_attack = NodePath("MarginContainer/VBoxContainer2/Middle/Attack")
+display_reach = NodePath("MarginContainer/VBoxContainer2/Middle/Reach")
+special_action_header = NodePath("MarginContainer/VBoxContainer2/Bottom2/SpecialActionHeader")
+special_action_margin_container = NodePath("MarginContainer/VBoxContainer2/Bottom2/MarginContainer")
+special_action_button = NodePath("MarginContainer/VBoxContainer2/Bottom2/MarginContainer/VBoxContainer/SpecialActionButton")
+ability_header = NodePath("MarginContainer/VBoxContainer2/Bottom2/AbilityHeader")
+ability_margin_container = NodePath("MarginContainer/VBoxContainer2/Bottom2/MarginContainer2")
+ability_label = NodePath("MarginContainer/VBoxContainer2/Bottom2/MarginContainer2/VBoxContainer/AbilityButton")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1259047650]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=883131363]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="Top" type="Control" parent="VBoxContainer2" unique_id=1394037294]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1259047650]
+layout_mode = 2
+
+[node name="Top" type="Control" parent="MarginContainer/VBoxContainer2" unique_id=1394037294]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
 
-[node name="Portrait Background" type="Panel" parent="VBoxContainer2/Top" unique_id=1362221318]
+[node name="Portrait Background" type="Panel" parent="MarginContainer/VBoxContainer2/Top" unique_id=1362221318]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 0
 offset_left = 8.0
@@ -42,7 +51,7 @@ offset_bottom = 72.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Portrait" type="TextureRect" parent="VBoxContainer2/Top/Portrait Background" unique_id=1661915633]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/VBoxContainer2/Top/Portrait Background" unique_id=1661915633]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +61,7 @@ grow_vertical = 2
 texture = ExtResource("2_543a5")
 expand_mode = 4
 
-[node name="Name" type="Label" parent="VBoxContainer2/Top" unique_id=1444471480]
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer2/Top" unique_id=1444471480]
 layout_mode = 0
 offset_left = 76.0
 offset_right = 191.0
@@ -63,7 +72,7 @@ theme_override_font_sizes/font_size = 24
 text = "Barbarian"
 vertical_alignment = 2
 
-[node name="Life" type="Label" parent="VBoxContainer2/Top" unique_id=609642871]
+[node name="Life" type="Label" parent="MarginContainer/VBoxContainer2/Top" unique_id=609642871]
 layout_mode = 0
 offset_left = 187.0
 offset_right = 256.0
@@ -75,46 +84,46 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Middle" type="VBoxContainer" parent="VBoxContainer2" unique_id=402769139]
+[node name="Middle" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=402769139]
 layout_mode = 2
 
-[node name="Move" type="Label" parent="VBoxContainer2/Middle" unique_id=1279804967]
+[node name="Move" type="Label" parent="MarginContainer/VBoxContainer2/Middle" unique_id=1279804967]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Move: 0"
 
-[node name="Attack" type="Label" parent="VBoxContainer2/Middle" unique_id=1186162929]
+[node name="Attack" type="Label" parent="MarginContainer/VBoxContainer2/Middle" unique_id=1186162929]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Attack: 0"
 
-[node name="Reach" type="Label" parent="VBoxContainer2/Middle" unique_id=199728677]
+[node name="Reach" type="Label" parent="MarginContainer/VBoxContainer2/Middle" unique_id=199728677]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Reach: 0"
 
-[node name="Bottom2" type="VBoxContainer" parent="VBoxContainer2" unique_id=1723166221]
+[node name="Bottom2" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=1723166221]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="SpecialActionHeader" type="Label" parent="VBoxContainer2/Bottom2" unique_id=1318735134]
+[node name="SpecialActionHeader" type="Label" parent="MarginContainer/VBoxContainer2/Bottom2" unique_id=1318735134]
 layout_mode = 2
-theme_override_font_sizes/font_size = 33
+theme_override_font_sizes/font_size = 20
 text = "Special Actions:"
 horizontal_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer2/Bottom2" unique_id=2147019477]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer2/Bottom2" unique_id=2147019477]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 1
 theme_override_constants/margin_right = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/Bottom2/MarginContainer" unique_id=515181486]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/Bottom2/MarginContainer" unique_id=515181486]
 layout_mode = 2
 
-[node name="SpecialActionButton" type="RichTextLabel" parent="VBoxContainer2/Bottom2/MarginContainer/VBoxContainer" unique_id=1814676573]
+[node name="SpecialActionButton" type="RichTextLabel" parent="MarginContainer/VBoxContainer2/Bottom2/MarginContainer/VBoxContainer" unique_id=1814676573]
 visible = false
 layout_mode = 2
 bbcode_enabled = true
@@ -124,23 +133,23 @@ fit_content = true
 scroll_active = false
 autowrap_trim_flags = 0
 
-[node name="AbilityHeader" type="Label" parent="VBoxContainer2/Bottom2" unique_id=295950790]
+[node name="AbilityHeader" type="Label" parent="MarginContainer/VBoxContainer2/Bottom2" unique_id=295950790]
 layout_mode = 2
-theme_override_font_sizes/font_size = 33
+theme_override_font_sizes/font_size = 20
 text = "Abilitys:"
 horizontal_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer2/Bottom2" unique_id=1342275584]
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer2/Bottom2" unique_id=1342275584]
 layout_mode = 2
-size_flags_vertical = 6
+size_flags_vertical = 3
 theme_override_constants/margin_left = 1
 theme_override_constants/margin_right = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/Bottom2/MarginContainer2" unique_id=440625672]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/Bottom2/MarginContainer2" unique_id=440625672]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="AbilityButton" type="RichTextLabel" parent="VBoxContainer2/Bottom2/MarginContainer2/VBoxContainer" unique_id=1995837881]
+[node name="AbilityButton" type="RichTextLabel" parent="MarginContainer/VBoxContainer2/Bottom2/MarginContainer2/VBoxContainer" unique_id=1995837881]
 visible = false
 layout_mode = 2
 bbcode_enabled = true

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://oh53kwddu178" path="res://Scripts/card_script.gd" id="1_bbkd2"]
 [ext_resource type="Texture2D" uid="uid://i32hqom2yvvt" path="res://Sprites/icon.svg" id="2_ewy26"]
 
-[node name="Card" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_name", "life", "special_action_header", "special_action_button", "ability_header", "ability_label")]
+[node name="Card" type="Panel" unique_id=1714148958 node_paths=PackedStringArray("art", "display_name", "life", "special_action_header", "special_action_margin_container", "special_action_button", "ability_header", "ability_margin_container", "ability_label")]
 custom_minimum_size = Vector2(100, 125)
 offset_right = 100.0
 offset_bottom = 160.0
@@ -12,8 +12,10 @@ art = NodePath("VBoxContainer2/Top/HBoxContainer/Portrait Background/Portrait")
 display_name = NodePath("VBoxContainer2/Top/HBoxContainer/Name")
 life = NodePath("VBoxContainer2/Top/HBoxContainer/Life")
 special_action_header = NodePath("VBoxContainer2/Bottom/SpecialActionHeader")
+special_action_margin_container = NodePath("VBoxContainer2/Bottom/MarginContainer")
 special_action_button = NodePath("VBoxContainer2/Bottom/MarginContainer/VBoxContainer/SpecialActionButton")
 ability_header = NodePath("VBoxContainer2/Bottom/AbilityHeader")
+ability_margin_container = NodePath("VBoxContainer2/Bottom/MarginContainer2")
 ability_label = NodePath("VBoxContainer2/Bottom/MarginContainer2/VBoxContainer/AbilityButton")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1259047650]
@@ -91,10 +93,11 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 mouse_filter = 1
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 11
 disabled = true
 text = "658"
 alignment = 0
+autowrap_mode = 2
 autowrap_trim_flags = 0
 
 [node name="AbilityHeader" type="Label" parent="VBoxContainer2/Bottom" unique_id=295950790]
@@ -114,7 +117,9 @@ size_flags_horizontal = 3
 
 [node name="AbilityButton" type="Label" parent="VBoxContainer2/Bottom/MarginContainer2/VBoxContainer" unique_id=1567129000]
 visible = false
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 11
 text = "6587777777777"
+autowrap_mode = 2
 autowrap_trim_flags = 0

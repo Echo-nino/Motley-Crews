@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ConjureContainment" format=3 uid="uid://kdbjs5aup4v"]
+
+[ext_resource type="Script" uid="uid://bmutktuxvj0j" path="res://Scripts/SpecialActions/conjure_containment.gd" id="1_i233o"]
+
+[resource]
+script = ExtResource("1_i233o")
+name = "Conjure Containment"
+description = "Get Boxed!"
+once_per_game = true
+metadata/_custom_type_script = "uid://bmutktuxvj0j"

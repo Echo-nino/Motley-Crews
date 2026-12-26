@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="SpecialAction" format=3 uid="uid://dxvx4605ku4dh"]
+[gd_resource type="Resource" script_class="Curse" format=3 uid="uid://dxvx4605ku4dh"]
 
-[ext_resource type="Script" uid="uid://qfrsktoo33f8" path="res://Scripts/SpecialActions/special_action.gd" id="1_2uoth"]
+[ext_resource type="PackedScene" uid="uid://bm2tnb5od4kxa" path="res://Scenes/damage_input.tscn" id="1_vpmu6"]
+[ext_resource type="Script" uid="uid://b32vdahf8eab1" path="res://Scripts/SpecialActions/curse.gd" id="2_x4c02"]
 
 [resource]
-script = ExtResource("1_2uoth")
+script = ExtResource("2_x4c02")
+damage_difference = 1
 name = "Curse"
-description = "The Black Mage takes X damage. One enemy figure within the Black Mages reach takes X+1 damage."
-metadata/_custom_type_script = "uid://qfrsktoo33f8"
+description = "Get cursed ya fool!"
+metadata/_custom_type_script = "uid://b32vdahf8eab1"

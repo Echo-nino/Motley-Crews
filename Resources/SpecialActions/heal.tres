@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Heal" format=3 uid="uid://csy4swduca00g"]
+
+[ext_resource type="Script" uid="uid://b017n5umqq7s5" path="res://Scripts/SpecialActions/heal.gd" id="1_7hxfv"]
+
+[resource]
+script = ExtResource("1_7hxfv")
+name = "Heal"
+description = "Here ya go kiddo"
+metadata/_custom_type_script = "uid://b017n5umqq7s5"

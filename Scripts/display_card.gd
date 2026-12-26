@@ -13,11 +13,13 @@ extends Control
 @export var display_reach: Label
 
 @export var special_action_header: Label
+@export var special_action_margin_container: MarginContainer
 @export var special_action_button: RichTextLabel
 var special_action_buttons: Array[RichTextLabel] = []
 
 
 @export var ability_header: Label
+@export var ability_margin_container: MarginContainer
 @export var ability_label: RichTextLabel
 var ability_labels: Array[RichTextLabel] = []
 
@@ -66,8 +68,11 @@ func SetData(_data: Character):
 	#Special Actions
 	if data.special_actions.size() > 0:
 		special_action_header.visible = true
+		special_action_margin_container.visible = true
+		
 	else:
 		special_action_header.visible = false
+		special_action_margin_container.visible = false
 	
 	for i in special_action_buttons:
 		i.queue_free()
@@ -78,13 +83,15 @@ func SetData(_data: Character):
 		special_action_button.get_parent().add_child(button)
 		special_action_buttons.append(button)
 		button.visible = true
-		button.text = "[font_size={28}]"+ i.name+ "[/font_size]- "+i.description
+		button.text = "[font_size={18}/bold_font={true}]"+ i.name+ " -[/font_size] "+i.description
 		
 	#Abilitys
 	if data.abilitys.size() > 0:
 		ability_header.visible = true
+		ability_margin_container.visible = true
 	else:
 		ability_header.visible = false
+		ability_margin_container.visible = false
 	
 	for i in ability_labels:
 		i.queue_free()
@@ -95,4 +102,4 @@ func SetData(_data: Character):
 		ability_label.get_parent().add_child(label)
 		ability_labels.append(label)
 		label.visible = true
-		label.text = "[font_size={28}]"+ i.name+ "[/font_size]- "+i.description
+		label.text = "[font_size={18}/bold_font={true}]"+ i.name+ "[/font_size]- "+i.description
